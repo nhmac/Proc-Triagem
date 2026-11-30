@@ -280,7 +280,7 @@
 
     <div class="rodape">
       <button class="btn-principal" id="btn-analisar" type="button">Analisar</button>
-      <div class="versao">Versão web 1.13.9</div>
+      <div class="versao">Versão web 1.13.10</div>
     </div>
   </aside>
 
@@ -431,7 +431,7 @@ const Logica = (() => {
     { quando: "contém «acrilico» ou «acrilica»", processo: "OMEGA", exemplos: "Acrílico › 30x45; Quadro em Acrílico › Quadro Acrílico 15 x 20 cm; Molduras Acrílicas 20mm › 15x20; Standup Acrilico - Comunhões › 10x15", teste: n => /acrilic[oa]/.test(n) },
     { quando: "contém «madeira natural», «quadro em madeira», «folio de madeira» ou «wood edge panel»", processo: "OMEGA", exemplos: "Madeira Natural › 30x30; Quadro em Madeira › Quadro em Madeira 30 x 45 cm; Fólio de Madeira › 10x15; Wood Edge Panel › 40x60", teste: n => /madeira natural|quadro em madeira|folio de madeira|wood edge panel/.test(n) },
     { quando: "contém «dibond», «aluminio», «design clear», «quadro adesivo», «shapes ›», «hexagono» ou da categoria «Círculo ›»", processo: "OMEGA", exemplos: "Dibond › Tamanho não Standard; Quadro em Alumínio › Quadro alumínio 30x45; Design Clear 15x20; Quadro Adesivo 20x20; Shapes › 30x30 - Círculo; Círculo › Círculo 50x50; Hexágono › Hexágono 30x30", teste: n => /dibond|aluminio|design clear|quadro adesivo|shapes ›|hexagono|^circulo ›/.test(n) },
-    { quando: "contém «moldura» + 3D, Andromeda, Apalaches, Denali, Dome, Ejer, Fusion, Gyala, Hayes, Hood, Kamet, Makalu, Nature, Pokalde, Pumori, Ridge, Rustic, Shake, Temple, Whistler, Yangra, ou «moldura para arvore»", processo: "OMEGA", exemplos: "Moldura 3D 15 x 15 cm; Moldura Andromeda 10X15; Moldura Dome 10x15; Moldura Ejer com Passepartout 20x20; Moldura Fusion › 20x25; Moldura Gyala 15 X 15 cm; Moldura Hood 13x18; Moldura Kamet 15 x 20 cm; Moldura Makalu 10 x 15 cm; Moldura Nature 20 x 15 cm; Moldura Pokalde 15 x 20 cm; Moldura Pumori 10 x 15 cm; Moldura Temple 15 x 10 cm; Moldura Whistler 15 x 20 cm; Moldura Yangra 15x20; Natal › Moldura para Árvore de Natal", teste: n => /moldura (3d|andromeda|apalaches|denali|dome|ejer|fusion|gyala|hayes|hood|kamet|makalu|nature|pokalde|pumori|ridge|rustic|shake|temple|whistler|yangra|para arvore)/.test(n) },
+    { quando: "contém «moldura» + 3D, Andromeda, Apalaches, Denali, Dome, Ejer, Fusion, Gyala, Hayes, Hood, Kamet, Kangto, Lhotse, Makalu, Manaslu, Meru, Nature, Nunkun, Pokalde, Pumori, Ridge, Rustic, Shake, Temple, Timeless, Whistler, Yangra, ou «moldura para arvore»", processo: "OMEGA", exemplos: "Moldura 3D 15 x 15 cm; Moldura Andromeda 10X15; Moldura Dome 10x15; Moldura Ejer com Passepartout 20x20; Moldura Fusion › 20x25; Moldura Gyala 15 X 15 cm; Moldura Hood 13x18; Moldura Kamet 15 x 20 cm; Moldura Kangto 10 x 15 cm; Moldura Lhotse 10 X 15 cm; Moldura Makalu 10 x 15 cm; Moldura Manaslu 10 x 15 cm; Moldura Meru 10 x 15 cm / 13 x 18 cm; Moldura Nature 20 x 15 cm; Moldura Nunkun 10 x 15 cm / 13x18; Moldura Pokalde 15 x 20 cm; Moldura Pumori 10 x 15 cm; Moldura Temple 15 x 10 cm; Moldura Timeless 20 x 30 cm / 30 x 45 cm; Moldura Whistler 15 x 20 cm; Moldura Yangra 15x20; Natal › Moldura para Árvore de Natal", teste: n => /moldura (3d|andromeda|apalaches|denali|dome|ejer|fusion|gyala|hayes|hood|kamet|kangto|lhotse|makalu|manaslu|meru|nature|nunkun|pokalde|pumori|ridge|rustic|shake|temple|timeless|whistler|yangra|para arvore)/.test(n) },
     { quando: "contém «christmas wall gallery», «christmas photo trail», «christmas semi frame» ou «enfeite de natal»", processo: "OMEGA", exemplos: "Christmas Decor › Christmas Wall Gallery; Christmas Photo Trail; Christmas Semi Frame 20x15; Natal › Enfeite de Natal em forma de Presente", teste: n => /christmas (wall gallery|photo trail|semi frame)|enfeite de natal/.test(n) },
     { quando: "contém «suporte 15x20»", processo: "OMEGA", exemplos: "Suporte 15x20 (pastas «… - Passepartout C»)", teste: n => /suporte 15\s*x\s*20/.test(n) },
     { quando: "contém «cartao de visita» ou «cartoes visita»", processo: "OFFSET", sub: "CARTOES", exemplos: "Cartões Visita › Cartões de Visita", teste: n => /cartoes? (de )?visita/.test(n) },
@@ -710,15 +710,20 @@ const Logica = (() => {
   // 1.13.7 (2026-11-26, a pedido do utilizador): também o Big Landscape 40x30 400gr e o Big Square 30x30 400gr.
   const ALBUNS_FOTOLIBRO_PLUS = ["BIG LANDSCAPE 40x30 400GR", "BIG SQUARE 30x30 400GR", "MID SQUARE 25x25 400GR"];
   const CATEGORIAS_ALBUNS_N = CATEGORIAS_ALBUNS.map(normalizar);
-  // Um álbum: a categoria da pasta de produto é "Premium", "Probook", "Fotolibro Plus" ou "Signature …"
+  // Magazine (1.13.10, a pedido do utilizador, 2026-11-30): aparece no separador Álbuns e vai para o OFFSET.
+  // Regra estreita: só os produtos desta lista; outro "Magazine › …" aparece nos Álbuns mas fica "Por confirmar".
+  const OFFSET_ALBUNS = "OFFSET";
+  const ALBUNS_MAGAZINE_OFFSET = ["magazine 20x30"];
+  // Um álbum: a categoria da pasta de produto é "Premium", "Probook", "Fotolibro Plus", "Signature …" ou "Magazine"
   function ehAlbum(nomePasta) {
     const cat = normalizar(lerNomeProduto(nomePasta).categoria);
-    return /^(premium|probook|fotolibro plus|signature)\b/.test(cat);
+    return /^(premium|probook|fotolibro plus|signature|magazine)\b/.test(cat);
   }
   // Pasta de produto do álbum -> nome da pasta da categoria, ou null (sem regra)
   function destinoAlbum(nomePasta) {
     const p = lerNomeProduto(nomePasta);
     if (/^signature\b/.test(normalizar(p.categoria)) || /signature inscription/.test(normalizar(p.produto))) return SIGNATURE;
+    if (/^magazine\b/.test(normalizar(p.categoria))) return ALBUNS_MAGAZINE_OFFSET.includes(normalizar(p.produto)) ? OFFSET_ALBUNS : null;
     const n = normalizar(p.produto).replace(/\s+fpx$/, "");
     const i = CATEGORIAS_ALBUNS_N.indexOf(n);
     if (i < 0) return null;
@@ -749,7 +754,7 @@ const Logica = (() => {
   }
 
   return {
-    CATEGORIAS_ALBUNS, ALBUNS_FOTOLIBRO_PLUS, SIGNATURE, ehAlbum, destinoAlbum, ehPastaCategoriaAlbum, ehEncomendaAlbum, planoAlbuns,
+    CATEGORIAS_ALBUNS, ALBUNS_FOTOLIBRO_PLUS, SIGNATURE, OFFSET_ALBUNS, ehAlbum, destinoAlbum, ehPastaCategoriaAlbum, ehEncomendaAlbum, planoAlbuns,
     PROCESSOS, SUBPROCESSOS, ORDEM, REGRAS, REGRAS_BMJCP, EXCECOES_BMJCP, normalizar, lerNomeProduto, classificar,
     ehPastaEncomenda, pareceEncomenda, orderId, qtdDaPasta, ehEtiqueta, produtoDaImagem, produtosDaEtiqueta,
     produtosDaEncomenda, semPastaDeProduto, ordemEtiquetas, produtoDoNomeDaEncomenda, precisaMaterial, campoDaEtiqueta, materialDaEtiqueta, acabamentoDaEtiqueta, papelDaEtiqueta, gruposPesquisa, LIMITE_PESQUISA, MAX_IDS_GRUPO,
@@ -1365,14 +1370,14 @@ function criarProgresso(el, tituloBase = document.title) {
   // Devolve [texto, tipo] para o estado.
   function analisarAlbuns(albuns, avisosExtra = []) {
     const plano = Logica.planoAlbuns(albuns);
-    const categorias = [...Logica.CATEGORIAS_ALBUNS, Logica.SIGNATURE];
+    const categorias = [...Logica.CATEGORIAS_ALBUNS, Logica.SIGNATURE, Logica.OFFSET_ALBUNS];
     const porMover = plano.filter(p => p.destino && !p.noSitio);
     const noSitio = plano.filter(p => p.noSitio);
     const porConfirmar = plano.filter(p => !p.destino);
     const linha = p => {
       const np = p.produto ? Logica.lerNomeProduto(p.produto) : { categoria: "", produto: "(sem pasta de produto)", qtd: 1 };
       return { enc: p.enc, canal: p.canal, categoria: np.categoria, produto: np.produto, qtd: np.qtd, origem: "pasta",
-        regra: p.destino ? `Pasta da categoria: ${p.destino}` : p.varios ? "Mais do que um álbum com categorias diferentes: confirmar" : "Este álbum não está identificado, confirmar manualmente" };
+        regra: p.destino === Logica.OFFSET_ALBUNS ? "Vai para o OFFSET" : p.destino ? `Pasta da categoria: ${p.destino}` : p.varios ? "Mais do que um álbum com categorias diferentes: confirmar" : "Este álbum não está identificado, confirmar manualmente" };
     };
 
     // Resumo
@@ -1479,7 +1484,7 @@ function criarProgresso(el, tituloBase = document.title) {
       REGRAS_BMJCP.map(r => [r.id, r.quando, pill(r.processo), r.exemplos])),
     el("p", {}, "Exceções BMJCP (nome exato): ", ...EXCECOES_BMJCP.flatMap((x, i) => [i ? ", " : "", el("code", { textContent: x })]), "."),
     el("h3", { textContent: "Álbuns (separador Álbuns)" }),
-    el("p", { textContent: "Pastas de produto «Premium › …», «Probook › …» e «Fotolibro Plus › …» (este só no Big Landscape 40x30 400gr, no Big Square 30x30 400gr e no Mid Square 25x25 400gr): a pasta da categoria é o nome do produto sem o «FPX», em maiúsculas. Uma categoria fora desta lista fica por confirmar. O SIGNATURE_INSCRIPTION já vem separado." }),
+    el("p", { textContent: "Pastas de produto «Premium › …», «Probook › …» e «Fotolibro Plus › …» (este só no Big Landscape 40x30 400gr, no Big Square 30x30 400gr e no Mid Square 25x25 400gr): a pasta da categoria é o nome do produto sem o «FPX», em maiúsculas. Uma categoria fora desta lista fica por confirmar. O SIGNATURE_INSCRIPTION já vem separado. «Magazine › Magazine 20x30» também aparece aqui e vai para o OFFSET; outro Magazine fica por confirmar." }),
     tabelaSimples(["Pasta de produto", "Pasta da categoria"], [
       ...Logica.CATEGORIAS_ALBUNS.map(c => {
         const nome = c.toLowerCase().replace(/\b[a-z]/g, x => x.toUpperCase()); // "Big Landscape 40x30 400gr"
@@ -1487,6 +1492,7 @@ function criarProgresso(el, tituloBase = document.title) {
         return [`Premium › ${nome} · Probook › ${nome} FPX${fotolibro}`, el("code", { textContent: c })];
       }),
       ["Signature Collection Inscription › Signature Inscription …", el("code", { textContent: Logica.SIGNATURE })],
+      ["Magazine › Magazine 20x30", el("code", { textContent: Logica.OFFSET_ALBUNS })],
     ]));
 })();
 </script>

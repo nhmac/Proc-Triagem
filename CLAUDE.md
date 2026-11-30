@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.13.9
+- **Versão atual:** web 1.13.10
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -283,7 +283,7 @@ Ornamento e a Bola de Natal são ambos da categoria Natal.
 | 38 | contém `acrilico` ou `acrilica` | OMEGA | Acrílico › 30x45; Quadro em Acrílico › Quadro Acrílico 15 x 20 cm; Molduras Acrílicas 20mm › 15x20; Standup Acrilico - Comunhões › 10x15 |
 | 39 | contém `madeira natural`, `quadro em madeira`, `folio de madeira` ou `wood edge panel` | OMEGA | Madeira Natural › 30x30; Quadro em Madeira › Quadro em Madeira 30 x 45 cm; Fólio de Madeira › 10x15; Wood Edge Panel › 40x60 |
 | 40 | contém `dibond`, `aluminio`, `design clear`, `quadro adesivo`, `shapes ›`, `hexagono` ou da categoria `Círculo ›` | OMEGA | Dibond › Tamanho não Standard; Quadro em Alumínio › Quadro alumínio 30x45; Design Clear 15x20; Quadro Adesivo 20x20; Shapes › 30x30 - Círculo; Círculo › Círculo 50x50; Hexágono › Hexágono 30x30 |
-| 41 | contém `moldura` + 3D, Andromeda, Apalaches, Denali, Dome, Ejer, Fusion, Gyala, Hayes, Hood, Kamet, Makalu, Nature, Pokalde, Pumori, Ridge, Rustic, Shake, Temple, Whistler, Yangra, ou `moldura para arvore` | OMEGA | Moldura Rustic 15 x 20 cm; Moldura 3D 15 x 15 cm; Moldura Andromeda 10X15; Moldura Dome 10x15; Moldura Nature 20 x 15 cm; Moldura Pokalde 15 x 20 cm; Moldura Yangra 15x20; Moldura Fusion › 20x25; Moldura Kamet 15 x 20 cm; Moldura Whistler 15 x 20 cm; Moldura Hood 13x18; Moldura Pumori 10 x 15 cm; Moldura Ejer com Passepartout 20x20 (1.13.9); Natal › Moldura para Árvore de Natal |
+| 41 | contém `moldura` + 3D, Andromeda, Apalaches, Denali, Dome, Ejer, Fusion, Gyala, Hayes, Hood, Kamet, Kangto, Lhotse, Makalu, Manaslu, Meru, Nature, Nunkun, Pokalde, Pumori, Ridge, Rustic, Shake, Temple, Timeless, Whistler, Yangra, ou `moldura para arvore` | OMEGA | Moldura Rustic 15 x 20 cm; Moldura 3D 15 x 15 cm; Moldura Andromeda 10X15; Moldura Dome 10x15; Moldura Nature 20 x 15 cm; Moldura Pokalde 15 x 20 cm; Moldura Yangra 15x20; Moldura Fusion › 20x25; Moldura Kamet 15 x 20 cm; Moldura Whistler 15 x 20 cm; Moldura Hood 13x18; Moldura Pumori 10 x 15 cm; Moldura Ejer com Passepartout 20x20 (1.13.9); Moldura Kangto, Lhotse, Manaslu, Meru, Nunkun, Timeless (1.13.10); Natal › Moldura para Árvore de Natal |
 | 42 | contém `christmas wall gallery`, `christmas photo trail`, `christmas semi frame` ou `enfeite de natal` | OMEGA | Christmas Decor › Christmas Wall Gallery; Christmas Photo Trail; Christmas Semi Frame 20x15; Natal › Enfeite de Natal em forma de Presente |
 | 43 | contém `suporte 15x20` | OMEGA | Suporte 15x20 (pastas «… - Passepartout C») |
 | 44 | contém `cartao de visita` ou `cartoes visita` | OFFSET › CARTÕES | Cartões Visita › Cartões de Visita |
@@ -376,6 +376,11 @@ etiquetas e as capas dentro delas também aparecem na pesquisa, porque têm o n�
   "Por confirmar" até o utilizador dizer a categoria. Na 1.13.7 (2026-11-26, a pedido do utilizador) entraram também
   `Fotolibro Plus › Big Landscape 40x30 400gr FPX` → `BIG LANDSCAPE 40x30 400GR` e `Fotolibro Plus › Big Square 30x30 400gr FPX`
   → `BIG SQUARE 30x30 400GR`. Os 800gr Fotolibro Plus continuam "Por confirmar".
+- **Magazine** (1.13.10, a pedido do utilizador, 2026-11-30): a categoria `Magazine ›` também aparece no separador Álbuns.
+  `Magazine › Magazine 20x30` → `OFFSET` (cartão "OFFSET" no fim, com a pesquisa das pastas por mover). Regra estreita
+  (`ALBUNS_MAGAZINE_OFFSET`): outro produto Magazine aparece nos Álbuns mas fica "Por confirmar". O `OFFSET` não conta
+  como pasta de categoria de álbum (`ehPastaCategoriaAlbum`): uma encomenda sem pasta de produto dentro de uma pasta
+  "OFFSET" não passa a ser álbum.
 - Premium e Fotoprix ficam misturados na mesma pasta de categoria ("o que importa é agrupar todos os álbuns nas
   categorias corretas").
 - No **Analisar**, as encomendas de álbum vão para o separador **Álbuns** e as outras seguem as regras de
@@ -487,6 +492,9 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.13.10** (2026-11-30): separador Álbuns: "Magazine › Magazine 20x30" → OFFSET (ver "Álbuns: separação por categoria"),
+  a pedido do utilizador; antes ficava "Por confirmar" no separador Encomendas. Molduras Kangto, Lhotse, Manaslu, Meru, Nunkun e
+  Timeless → OMEGA (regra 41), a pedido do utilizador; antes ficavam "Por confirmar". Não depende da etiqueta.
 - **1.13.9** (2026-11-27): "Christmas Gifts › Cubo 15x15" → OFFSET (regra 28, junto do Cubo 10x10) e "Moldura Ejer › Moldura Ejer
   com Passepartout 20x20" → OMEGA (regra 41, Ejer), a pedido do utilizador. Antes ficavam "Por confirmar". Outro tamanho de
   Cubo (ex.: 20x20) continua "Por confirmar". Não depende da etiqueta. Também a pedido do utilizador: a etiqueta "Por confirmar"
@@ -928,5 +936,15 @@ confirmado pelo utilizador; as almofadas foram corrigidas na 1.1.
 | Christmas Gifts › Cubo 20x20 | DESCONHECIDO |
 | Moldura Ejer › Moldura Ejer com Passepartout 20x20 | OMEGA |
 | Moldura Ejer #U203a Moldura Ejer com Passepartout 20x20 | OMEGA |
+| Moldura Kangto › Moldura Kangto 10 x 15 cm | OMEGA |
+| Moldura Lhotse › Moldura Lhotse 10 X 15 cm | OMEGA |
+| Moldura Manaslu › Moldura Manaslu 10 x 15 cm | OMEGA |
+| Moldura Meru › Moldura Meru 10 x 15 cm | OMEGA |
+| Moldura Meru › Moldura Meru 13 x 18 cm | OMEGA |
+| Moldura Nunkun › Moldura Nunkun 10 x 15 cm | OMEGA |
+| Moldura Nunkun › Moldura Nunkun 13x18 | OMEGA |
+| Moldura Timeless › Moldura Timeless 20 x 30 cm | OMEGA |
+| Moldura Timeless › Moldura Timeless 30 x 45 cm | OMEGA |
+| Moldura Timeless #U203a Moldura Timeless 30 x 45 cm | OMEGA |
 | Poster › Calendário Poster 30x42 | DESCONHECIDO |
 | Card Shop - Postais Especiais › 15x20 (Horizontal) (Qtd. Min. 4) | DESCONHECIDO |
