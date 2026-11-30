@@ -295,6 +295,10 @@ const casosAlbum = [
   ["Fotolibro Plus › Mid Square 25x25 800gr FPX", null],   // Fotolibro Plus: só os 400gr destes três têm regra
   ["Fotolibro Plus › Big Square 30x30 800gr FPX", null],
   ["Fotolibro Plus › Big Landscape 40x30 800gr FPX", null],
+  ["Magazine › Magazine 20x30", "OFFSET"],          // 1.13.10
+  ["Magazine #U203a Magazine 20x30", "OFFSET"],
+  ["(x2) - Magazine › Magazine 20x30", "OFFSET"],
+  ["Magazine › Magazine 15x20", null],              // Magazine: só o 20x30 tem regra
 ];
 for (const [nome, esperado] of casosAlbum) {
   if (!Logica.ehAlbum(nome)) falhar(`"${nome}" devia ser álbum`);
@@ -316,6 +320,13 @@ if (resumo !== "MID SQUARE 25x25 400GR|false|false MID SQUARE 25x25 400GR|false|
 if (!Logica.ehEncomendaAlbum({ canal: "SIGNATURE_INSCRIPTION", enc: "3482540_2071233", produtos: [] })) falhar("Signature sem pasta de produto devia ser álbum");
 if (Logica.ehEncomendaAlbum({ canal: "PRESENTES_PERSONALIZADOS - AMADOR", enc: "3480186_2064704", produtos: [] })) falhar("encomenda sem produto fora das categorias não é álbum");
 if (Logica.ehEncomendaAlbum({ canal: "X", enc: "1_2", produtos: ["Canecas › Caneca Simples"] })) falhar("caneca não é álbum");
+const planoMag = Logica.planoAlbuns([
+  { canal: "zzOUTROS", enc: "3483000_2080000", produtos: ["Magazine › Magazine 20x30"] },
+  { canal: "OFFSET", enc: "3483001_2080001", produtos: ["Magazine › Magazine 20x30"] },   // já lá
+]).map(p => `${p.destino}|${p.noSitio}|${p.outraCategoria}`).join(" ");
+if (planoMag !== "OFFSET|false|false OFFSET|true|false") falhar(`planoAlbuns (Magazine): ${planoMag}`);
+if (Logica.ehPastaCategoriaAlbum("OFFSET")) falhar("OFFSET não é pasta de categoria de álbum");
+if (Logica.ehEncomendaAlbum({ canal: "OFFSET", enc: "3483002_2080002", produtos: [] })) falhar("sem produto numa pasta OFFSET não é álbum");
 console.log("ok  álbuns por categoria (Premium, Probook FPX e Fotolibro Plus; Signature já separado)");
 
 // ---------------------------------------------------------------- prefixo da encomenda (1.7)
