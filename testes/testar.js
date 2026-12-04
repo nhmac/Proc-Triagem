@@ -407,6 +407,32 @@ const real = Logica.pesquisaCompleta(pastasReais.map(p => Logica.orderId(p)));
 if (real !== "*10376672* OR *2090027* OR *1548445* OR *1549155*") falhar(`pesquisaCompleta (caso real): ${real}`);
 console.log("ok  pesquisaCompleta (Copiar nºs)");
 
+// ---------------------------------------------------------------- partesWindows11 ("Copiar nºs", 1.13.14)
+// Limite testado no Windows 11 (2026-11-17): 958 caracteres encontraram tudo. Partes equilibradas, pela ordem.
+if (Logica.LIMITE_PESQUISA_W11 !== 958) falhar(`LIMITE_PESQUISA_W11 = ${Logica.LIMITE_PESQUISA_W11}`);
+for (const total of [0, 1, 23, 74, 75, 76, 150, 271, 1000]) {
+  for (const base of [1548445, 10376672]) {
+    const lista = Array.from({ length: total }, (_, i) => String(base + i));
+    const partes = Logica.partesWindows11(lista);
+    const minimo = Logica.gruposPesquisa(lista, 958, Infinity).length;
+    if (partes.length !== minimo) falhar(`partesWindows11: ${partes.length} partes, mínimo ${minimo} (${total} ids)`);
+    const juntos = [];
+    for (const p of partes) {
+      if (p.texto.length > 958) falhar(`parte com ${p.texto.length} caracteres (${total} ids)`);
+      if (p.texto !== p.ids.map(id => `*${id}*`).join(" OR ")) falhar("texto da parte sem asteriscos");
+      juntos.push(...p.ids);
+    }
+    if (juntos.join(",") !== lista.join(",")) falhar(`partesWindows11 mudou a ordem ou perdeu ids (${total} ids)`);
+    const tamanhos = partes.map(p => p.ids.length);
+    if (tamanhos.length && Math.max(...tamanhos) - Math.min(...tamanhos) > 1) falhar(`partes desequilibradas: ${tamanhos}`);
+  }
+}
+// 74 IDs de 7 algarismos (como o teste de 17/11) cabem numa só; repetidos contam uma vez
+const sete74 = Array.from({ length: 74 }, (_, i) => String(1548445 + i));
+if (Logica.partesWindows11(sete74).length !== 1) falhar("74 IDs de 7 algarismos deviam caber numa só pesquisa");
+if (Logica.partesWindows11([...sete74, ...sete74]).length !== 1) falhar("os repetidos contam duas vezes");
+console.log("ok  partesWindows11 (Copiar nºs no Windows 11)");
+
 // ---------------------------------------------------------------- só leitura (decisão do utilizador, 1.4)
 // A app nunca pode alterar, mover, renomear ou apagar ficheiros ou pastas, nem enviar nada para fora.
 const proibidos = [/createWritable/, /removeEntry/, /\.move\s*\(/, /readwrite/, /showSaveFilePicker/,

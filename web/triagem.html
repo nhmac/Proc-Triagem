@@ -280,7 +280,7 @@
 
     <div class="rodape">
       <button class="btn-principal" id="btn-analisar" type="button">Analisar</button>
-      <div class="versao">Versão web 1.13.13</div>
+      <div class="versao">Versão web 1.13.14</div>
     </div>
   </aside>
 
@@ -696,6 +696,28 @@ const Logica = (() => {
   function pesquisaCompleta(ids) {
     return [...new Set(ids)].map(termo).join(" OR ");
   }
+  // "Copiar nºs" no Windows 11 (1.13.14, pedido do utilizador): os grupos de 23 IDs / 400 caracteres são para quem
+  // tem Windows 10. No Windows 11 a caixa de pesquisa aceita mais: 958 caracteres (74 IDs) encontraram tudo e 2.011
+  // já não deixaram pesquisar (teste de 2026-11-17). Usa-se o valor testado. Se não couber tudo numa pesquisa, parte-se
+  // no menor número de partes possível, com o mesmo número de IDs em cada uma (ex.: 73 IDs -> 37 + 36), pela ordem.
+  const LIMITE_PESQUISA_W11 = 958;
+  function partesWindows11(ids, limite = LIMITE_PESQUISA_W11) {
+    const lista = [...new Set(ids)];
+    if (!lista.length) return [];
+    const texto = g => g.map(termo).join(" OR ");
+    const minimo = gruposPesquisa(lista, limite, Infinity).length;
+    for (let n = minimo; n <= lista.length; n++) {
+      const partes = [];
+      let inicio = 0;
+      for (let i = 0; i < n; i++) {
+        const tamanho = Math.floor(lista.length / n) + (i < lista.length % n ? 1 : 0);
+        partes.push(lista.slice(inicio, inicio + tamanho));
+        inicio += tamanho;
+      }
+      if (partes.every(g => texto(g).length <= limite)) return partes.map(g => ({ ids: g, texto: texto(g) }));
+    }
+    return gruposPesquisa(lista, limite, Infinity);
+  }
 
   // ------------------------------------------------------------------ álbuns (1.13)
   // Álbuns amadores (Premium, das encomendas 3…, e Probook FPX, das Fotoprix 10…): cada pasta de encomenda vai
@@ -761,7 +783,7 @@ const Logica = (() => {
     CATEGORIAS_ALBUNS, ALBUNS_FOTOLIBRO_PLUS, SIGNATURE, OFFSET_ALBUNS, ehAlbum, destinoAlbum, ehPastaCategoriaAlbum, ehEncomendaAlbum, planoAlbuns,
     PROCESSOS, SUBPROCESSOS, ORDEM, REGRAS, REGRAS_BMJCP, EXCECOES_BMJCP, normalizar, lerNomeProduto, classificar,
     ehPastaEncomenda, pareceEncomenda, orderId, qtdDaPasta, ehEtiqueta, produtoDaImagem, produtosDaEtiqueta,
-    produtosDaEncomenda, semPastaDeProduto, ordemEtiquetas, produtoDoNomeDaEncomenda, precisaMaterial, campoDaEtiqueta, materialDaEtiqueta, acabamentoDaEtiqueta, papelDaEtiqueta, gruposPesquisa, pesquisaCompleta, LIMITE_PESQUISA, MAX_IDS_GRUPO,
+    produtosDaEncomenda, semPastaDeProduto, ordemEtiquetas, produtoDoNomeDaEncomenda, precisaMaterial, campoDaEtiqueta, materialDaEtiqueta, acabamentoDaEtiqueta, papelDaEtiqueta, gruposPesquisa, pesquisaCompleta, partesWindows11, LIMITE_PESQUISA_W11, LIMITE_PESQUISA, MAX_IDS_GRUPO,
   };
 })();
 </script>
@@ -1290,8 +1312,32 @@ function criarProgresso(el, tituloBase = document.title) {
   }
 
   // Pesquisa no Explorador + tabela das encomendas de um conjunto de linhas (um processo ou um subprocesso)
-  // "Copiar nºs": a pesquisa de todos os grupos do cartão junta (os mesmos IDs, pela mesma ordem)
-  const pesquisaDasPastas = pastas => Logica.pesquisaCompleta(pastas.map(p => Logica.orderId(p)));
+  // "Copiar nºs" (Windows 11, 1.13.14): a pesquisa de todos os grupos do cartão junta (os mesmos IDs, pela mesma
+  // ordem). Se passar do limite do Windows 11, o botão copia por partes: "Copiar nºs · 1 de 2", e cada clique copia a
+  // parte seguinte (depois da última volta à primeira).
+  function botaoCopiarNums(pastas, nomeEstado) {
+    const partes = Logica.partesWindows11(pastas.map(p => Logica.orderId(p)));
+    const n = partes.length;
+    let i = 0;
+    const rotulo = () => n > 1 ? `Copiar nºs · ${i + 1} de ${n}` : "Copiar nºs";
+    const botao = el("button", { className: "btn pequeno", type: "button", textContent: rotulo(),
+      title: n > 1 ? `Não cabe numa só pesquisa do Windows 11: ${n} partes, um clique por parte` : "Pesquisa de todos os grupos numa só linha (Windows 11)" });
+    let volta = 0;
+    botao.addEventListener("click", async () => {
+      if (!n) return;
+      const parte = partes[i];
+      const ok = await copiarTexto(parte.texto);
+      clearTimeout(volta);
+      if (!ok) { estado("Não foi possível copiar para o clipboard.", "erro"); return; }
+      const m = parte.ids.length;
+      estado(n > 1 ? `${nomeEstado}: parte ${i + 1} de ${n} copiada (${m} ID${s(m)}).` : `${nomeEstado}: ${m} ID${s(m)} copiado${s(m)}.`, "ok");
+      i = (i + 1) % n;
+      botao.textContent = "Copiado ✓";
+      botao.classList.add("copiado");
+      volta = setTimeout(() => { botao.textContent = rotulo(); botao.classList.remove("copiado"); }, 1500);
+    });
+    return botao;
+  }
 
   function blocoEncomendas(k, linhas, variosCanais, nomeEstado, rotuloCanal = "Canal") {
     const ids = [...new Set(linhas.map(l => Logica.orderId(l.enc)))];
@@ -1349,7 +1395,7 @@ function criarProgresso(el, tituloBase = document.title) {
         MOSTRAR_PICAGEM_DESTINO && el("dl", {},
           el("dt", { textContent: "Picagem" }), el("dd", { textContent: P.picagem }),
           el("dt", { textContent: "Destino" }), el("dd", { textContent: P.destino }))),
-      botaoCopiar("Copiar nºs", "btn pequeno", () => pesquisaDasPastas(pastas)));
+      botaoCopiarNums(pastas, P.nome));
 
     // Com subprocessos: um bloco por subprocesso e um para os outros produtos, cada um com a sua pesquisa
     const subs = Object.entries(SUBPROCESSOS).filter(([c, sp]) => sp.processo === k && linhas.some(l => l.sub === c));
@@ -1366,7 +1412,7 @@ function criarProgresso(el, tituloBase = document.title) {
         return el("div", { className: "processo-corpo subprocesso" },
           el("div", { className: "subprocesso-topo" },
             el("h4", { textContent: `${nome} · ${fmt(ls.length)}` }),
-            botaoCopiar("Copiar nºs", "btn pequeno", () => pesquisaDasPastas(pastasBloco))),
+            botaoCopiarNums(pastasBloco, `${P.nome} › ${nome}`)),
           ...blocoEncomendas(k, ls, variosCanais, `${P.nome} › ${nome}`));
       }));
   }
@@ -1420,7 +1466,7 @@ function criarProgresso(el, tituloBase = document.title) {
       const topo = el("div", { className: "processo-topo" },
         el("div", {}, el("h3", { textContent: `${c} · ${fmt(mover.length)} por mover` }),
           la ? el("div", { className: "dica", textContent: `${fmt(la)} já ${la === 1 ? "está" : "estão"} nesta pasta` }) : null),
-        mover.length ? botaoCopiar("Copiar nºs", "btn pequeno", () => pesquisaDasPastas(pastas)) : null);
+        mover.length ? botaoCopiarNums(pastas, c) : null);
       cartoes.push(el("section", { className: "card processo p-ALBUM" }, topo,
         mover.length ? el("div", { className: "processo-corpo" }, ...blocoEncomendas("ALBUM", mover.map(linha), true, c, "Está em"))
           : el("div", { className: "processo-corpo" }, el("div", { className: "dica", textContent: "Nada por mover." }))));

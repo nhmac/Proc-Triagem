@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.13.13
+- **Versão atual:** web 1.13.14
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -419,7 +419,8 @@ curtos e passos no infinitivo.
     com o nome (a picagem e o destino só com `MOSTRAR_PICAGEM_DESTINO`) no cabeçalho e uma tabela: encomenda, canal (só se houver mais
     de um), `Categoria › Produto` e quantidade. A regra aplicada aparece como dica (`title`);
   - em cada cartão, os botões de pesquisa (ver abaixo) e "Copiar nºs" (desde a 1.13.13: a pesquisa de todos os
-    grupos junta, numa só linha; antes, os nomes completos das pastas, um por linha).
+    grupos junta, numa só linha; desde a 1.13.14, no limite do Windows 11, por partes se não couber; antes, os nomes
+    completos das pastas, um por linha).
 - **Pesquisar produto:** um campo onde se cola ou escreve um nome de pasta (ou parte dele) e se vê logo o
   processo e a regra aplicada (a picagem e o destino só com `MOSTRAR_PICAGEM_DESTINO`).
 - **Regras:** as tabelas de processos, regras e BMJCP, geradas a partir dos mesmos dados que a lógica usa
@@ -444,6 +445,11 @@ O objetivo é colar na pesquisa da pasta e ver só as encomendas de um processo.
 - **Teste no Windows 11 (2026-11-17):** 594 caracteres (46 ids) e 958 (74 ids) encontraram tudo; 2.011 já não
   deixou pesquisar. O limite do Windows 11 fica algures entre 958 e 2.011 (o dos 400 é o do Windows 10). O
   utilizador decidiu **manter os grupos de 400 caracteres / 23 ids**, que servem nos dois.
+- **"Copiar nºs" é para o Windows 11** (1.13.14, decisão do utilizador, 2026-12-04: "a divisão em grupos de 23 é porque
+  existem utilizadores com Windows 10, mas eu é o Windows 11"). Limite `LIMITE_PESQUISA_W11 = 958` (o valor testado).
+  `partesWindows11(ids)`: se tudo cabe, uma só pesquisa; senão, o menor número de partes possível, com o mesmo número de
+  IDs em cada uma (ex.: 73 IDs → 37 + 36), pela ordem. O botão mostra "Copiar nºs · 1 de 2" e cada clique copia a parte
+  seguinte (depois da última volta à primeira). Se um dia o utilizador medir um limite maior, sobe-se o número.
 - O protótipo usa blocos fixos (20 por omissão, com um seletor de 5 a 40): na app, usar o
   `gruposPesquisa()` da família em vez disso.
 - O botão Copiar muda para "Copiado ✓" durante 1,5 s, e os grupos já copiados ficam marcados, para o
@@ -492,6 +498,10 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.13.14** (2026-12-04): **"Copiar nºs" adaptado ao Windows 11**, a pedido do utilizador: limite de 958 caracteres
+  (o testado a 2026-11-17); quando não cabe, copia por partes equilibradas, um clique por parte ("Copiar nºs · 1 de 2").
+  Os grupos de 23 IDs / 400 caracteres (Windows 10) não mudaram. Lógica: `partesWindows11`, `LIMITE_PESQUISA_W11`.
+  Caso real de 04/12 (OMEGA, 73 IDs, 964 caracteres): 2 partes, 37 + 36 IDs.
 - **1.13.13** (2026-12-04): o botão **"Copiar nºs"** (cartão de cada processo, bloco de cada subprocesso e cartões do
   separador Álbuns) passa a copiar a pesquisa do Explorador de **todos os grupos juntos, numa só linha**
   (`*id* OR *id* OR …`, sem repetidos, pela ordem dos grupos), a pedido do utilizador ("um copy all de todos os grupos").
