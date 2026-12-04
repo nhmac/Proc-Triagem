@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.13.12
+- **Versão atual:** web 1.13.13
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -418,8 +418,8 @@ curtos e passos no infinitivo.
     e fica no fim, porque o operador trata-o como "o resto" depois de tirar os outros processos),
     com o nome (a picagem e o destino só com `MOSTRAR_PICAGEM_DESTINO`) no cabeçalho e uma tabela: encomenda, canal (só se houver mais
     de um), `Categoria › Produto` e quantidade. A regra aplicada aparece como dica (`title`);
-  - em cada cartão, os botões de pesquisa (ver abaixo) e "Copiar nºs" (nomes completos das pastas, um
-    por linha).
+  - em cada cartão, os botões de pesquisa (ver abaixo) e "Copiar nºs" (desde a 1.13.13: a pesquisa de todos os
+    grupos junta, numa só linha; antes, os nomes completos das pastas, um por linha).
 - **Pesquisar produto:** um campo onde se cola ou escreve um nome de pasta (ou parte dele) e se vê logo o
   processo e a regra aplicada (a picagem e o destino só com `MOSTRAR_PICAGEM_DESTINO`).
 - **Regras:** as tabelas de processos, regras e BMJCP, geradas a partir dos mesmos dados que a lógica usa
@@ -492,6 +492,12 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.13.13** (2026-12-04): o botão **"Copiar nºs"** (cartão de cada processo, bloco de cada subprocesso e cartões do
+  separador Álbuns) passa a copiar a pesquisa do Explorador de **todos os grupos juntos, numa só linha**
+  (`*id* OR *id* OR …`, sem repetidos, pela ordem dos grupos), a pedido do utilizador ("um copy all de todos os grupos").
+  Antes copiava os nomes completos das pastas, um por linha. Os botões "Copiar" de cada grupo não mudaram. Lógica:
+  `pesquisaCompleta(ids)`. Atenção: com muitos IDs passa dos 400 caracteres (Windows 10) e pode passar do limite do
+  Windows 11 (algures entre 958 e 2.011; o caso real de 04/12, 73 IDs, dá 964).
 - **1.13.12** (2026-12-04): "Moldura Collage › Moldura Collage 50 x 75 cm" → OMEGA (regra 41, Collage), a pedido do utilizador; antes ficava
   "Por confirmar". Não depende da etiqueta.
 - **1.13.11** (2026-12-03): "Moldura Elbrus › Moldura Elbrus 10x15" → OMEGA (regra 41, Elbrus), a pedido do utilizador; antes ficava

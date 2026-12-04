@@ -391,6 +391,22 @@ const longos = Logica.gruposPesquisa(Array.from({ length: 40 }, (_, i) => String
 if (longos.some(g => g.texto.length > Logica.LIMITE_PESQUISA)) falhar("ids compridos passam dos 400 caracteres");
 console.log("ok  gruposPesquisa");
 
+// ---------------------------------------------------------------- pesquisaCompleta ("Copiar nºs", 1.13.13)
+// O botão "Copiar nºs" copia a pesquisa de todos os grupos junta numa só linha, sem repetidos.
+for (const total of [0, 1, 23, 24, 73, 271]) {
+  const lista = Array.from({ length: total }, (_, i) => String(1548445 + i));
+  const tudo = Logica.pesquisaCompleta(lista);
+  const grupos = Logica.gruposPesquisa(lista).map(g => g.texto).join(" OR ");
+  if (tudo !== grupos) falhar(`pesquisaCompleta diferente dos grupos juntos (${total} ids)`);
+  if (tudo.includes("\n")) falhar("pesquisaCompleta com mudanças de linha");
+}
+// Caso real de 04/12 (OMEGA): pastas com texto depois do número, ids repetidos
+const pastasReais = ["10265048_10376672", "3488916_2090027", "6545272_1548445 - Ornamento de Natal - NATAL",
+  "6545464_1549155 - Ímãs de Natal - NATAL", "6545272_1548445 - Ornamento de Natal - NATAL"];
+const real = Logica.pesquisaCompleta(pastasReais.map(p => Logica.orderId(p)));
+if (real !== "*10376672* OR *2090027* OR *1548445* OR *1549155*") falhar(`pesquisaCompleta (caso real): ${real}`);
+console.log("ok  pesquisaCompleta (Copiar nºs)");
+
 // ---------------------------------------------------------------- só leitura (decisão do utilizador, 1.4)
 // A app nunca pode alterar, mover, renomear ou apagar ficheiros ou pastas, nem enviar nada para fora.
 const proibidos = [/createWritable/, /removeEntry/, /\.move\s*\(/, /readwrite/, /showSaveFilePicker/,

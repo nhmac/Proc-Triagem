@@ -280,7 +280,7 @@
 
     <div class="rodape">
       <button class="btn-principal" id="btn-analisar" type="button">Analisar</button>
-      <div class="versao">Versão web 1.13.12</div>
+      <div class="versao">Versão web 1.13.13</div>
     </div>
   </aside>
 
@@ -692,6 +692,10 @@ const Logica = (() => {
     if (atual.length) grupos.push(atual);
     return grupos.map(g => ({ ids: g, texto: g.map(termo).join(" OR ") }));
   }
+  // "Copiar nºs" (1.13.13, pedido do utilizador): a pesquisa de todos os grupos junta numa só linha, sem repetidos
+  function pesquisaCompleta(ids) {
+    return [...new Set(ids)].map(termo).join(" OR ");
+  }
 
   // ------------------------------------------------------------------ álbuns (1.13)
   // Álbuns amadores (Premium, das encomendas 3…, e Probook FPX, das Fotoprix 10…): cada pasta de encomenda vai
@@ -757,7 +761,7 @@ const Logica = (() => {
     CATEGORIAS_ALBUNS, ALBUNS_FOTOLIBRO_PLUS, SIGNATURE, OFFSET_ALBUNS, ehAlbum, destinoAlbum, ehPastaCategoriaAlbum, ehEncomendaAlbum, planoAlbuns,
     PROCESSOS, SUBPROCESSOS, ORDEM, REGRAS, REGRAS_BMJCP, EXCECOES_BMJCP, normalizar, lerNomeProduto, classificar,
     ehPastaEncomenda, pareceEncomenda, orderId, qtdDaPasta, ehEtiqueta, produtoDaImagem, produtosDaEtiqueta,
-    produtosDaEncomenda, semPastaDeProduto, ordemEtiquetas, produtoDoNomeDaEncomenda, precisaMaterial, campoDaEtiqueta, materialDaEtiqueta, acabamentoDaEtiqueta, papelDaEtiqueta, gruposPesquisa, LIMITE_PESQUISA, MAX_IDS_GRUPO,
+    produtosDaEncomenda, semPastaDeProduto, ordemEtiquetas, produtoDoNomeDaEncomenda, precisaMaterial, campoDaEtiqueta, materialDaEtiqueta, acabamentoDaEtiqueta, papelDaEtiqueta, gruposPesquisa, pesquisaCompleta, LIMITE_PESQUISA, MAX_IDS_GRUPO,
   };
 })();
 </script>
@@ -1286,6 +1290,9 @@ function criarProgresso(el, tituloBase = document.title) {
   }
 
   // Pesquisa no Explorador + tabela das encomendas de um conjunto de linhas (um processo ou um subprocesso)
+  // "Copiar nºs": a pesquisa de todos os grupos do cartão junta (os mesmos IDs, pela mesma ordem)
+  const pesquisaDasPastas = pastas => Logica.pesquisaCompleta(pastas.map(p => Logica.orderId(p)));
+
   function blocoEncomendas(k, linhas, variosCanais, nomeEstado, rotuloCanal = "Canal") {
     const ids = [...new Set(linhas.map(l => Logica.orderId(l.enc)))];
     const grupos = Logica.gruposPesquisa(ids);
@@ -1342,7 +1349,7 @@ function criarProgresso(el, tituloBase = document.title) {
         MOSTRAR_PICAGEM_DESTINO && el("dl", {},
           el("dt", { textContent: "Picagem" }), el("dd", { textContent: P.picagem }),
           el("dt", { textContent: "Destino" }), el("dd", { textContent: P.destino }))),
-      botaoCopiar("Copiar nºs", "btn pequeno", () => pastas.join("\n")));
+      botaoCopiar("Copiar nºs", "btn pequeno", () => pesquisaDasPastas(pastas)));
 
     // Com subprocessos: um bloco por subprocesso e um para os outros produtos, cada um com a sua pesquisa
     const subs = Object.entries(SUBPROCESSOS).filter(([c, sp]) => sp.processo === k && linhas.some(l => l.sub === c));
@@ -1359,7 +1366,7 @@ function criarProgresso(el, tituloBase = document.title) {
         return el("div", { className: "processo-corpo subprocesso" },
           el("div", { className: "subprocesso-topo" },
             el("h4", { textContent: `${nome} · ${fmt(ls.length)}` }),
-            botaoCopiar("Copiar nºs", "btn pequeno", () => pastasBloco.join("\n"))),
+            botaoCopiar("Copiar nºs", "btn pequeno", () => pesquisaDasPastas(pastasBloco))),
           ...blocoEncomendas(k, ls, variosCanais, `${P.nome} › ${nome}`));
       }));
   }
@@ -1413,7 +1420,7 @@ function criarProgresso(el, tituloBase = document.title) {
       const topo = el("div", { className: "processo-topo" },
         el("div", {}, el("h3", { textContent: `${c} · ${fmt(mover.length)} por mover` }),
           la ? el("div", { className: "dica", textContent: `${fmt(la)} já ${la === 1 ? "está" : "estão"} nesta pasta` }) : null),
-        mover.length ? botaoCopiar("Copiar nºs", "btn pequeno", () => pastas.join("\n")) : null);
+        mover.length ? botaoCopiar("Copiar nºs", "btn pequeno", () => pesquisaDasPastas(pastas)) : null);
       cartoes.push(el("section", { className: "card processo p-ALBUM" }, topo,
         mover.length ? el("div", { className: "processo-corpo" }, ...blocoEncomendas("ALBUM", mover.map(linha), true, c, "Está em"))
           : el("div", { className: "processo-corpo" }, el("div", { className: "dica", textContent: "Nada por mover." }))));
