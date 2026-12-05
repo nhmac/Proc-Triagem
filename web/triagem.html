@@ -280,7 +280,7 @@
 
     <div class="rodape">
       <button class="btn-principal" id="btn-analisar" type="button">Analisar</button>
-      <div class="versao">Versão web 1.13.15</div>
+      <div class="versao">Versão web 1.13.16</div>
     </div>
   </aside>
 
@@ -415,17 +415,10 @@ const Logica = (() => {
     { quando: "contém «caderno»", processo: "OFFSET", exemplos: "Cadernos › Caderno A5", teste: n => /caderno/.test(n) },
     // Produtos OFFSET registados a 2026-11-17 (lote "MAIS DADOS OFFSET"; os da pasta "SUB CATEGORIA CARTÕES" -> CARTÕES)
     { quando: "contém «sticker»", processo: "OFFSET", exemplos: "Sticker › Sticker - Circulo 5x5", teste: n => /sticker/.test(n) },
-    // Convites, Trifold e Postais Especiais (1.12, decisão do utilizador, 2026-11-23): pelo "Tipo de Papel" da etiqueta.
-    // Em Gesso -> ESAG; noutro papel continuam nos CARTÕES. Tem de ficar antes da regra do Card Shop.
-    { quando: "contém «convites especiais», «trifold especiais» ou «postais especiais»: depende do tipo de papel na etiqueta", processo: "DESCONHECIDO", campo: "papel", nomeCurto: "Especiais (Card Shop)",
-      exemplos: "Card Shop - Convites Especiais › 15x15 (Qtd. Min. 4); Card Shop - Trifold Especiais › 10x15 (Qtd. Min. 2); Card Shop - Postais Especiais › 15x20 (Horizontal) (Qtd. Min. 4)",
-      teste: n => /(convites?|trifold|postais?) especia(l|is)/.test(n),
-      porAcabamento: [
-        { acabamento: "Gesso, Tintoretto Gesso", processo: "ESAG", teste: a => /gesso/i.test(a) },
-      ],
-      senao: { processo: "OFFSET", sub: "CARTOES" } },
-    // O resto do Card Shop é sempre CARTÕES, seja qual for o acabamento ou o papel (Tintoretto Gesso incluído): tem de ficar antes da regra dos calendários
-    { quando: "contém «card shop», «christmas cards ›», «christmas cover premium», «christmas photo card set», «postal», ou é da categoria «Cartões ›»", processo: "OFFSET", sub: "CARTOES", exemplos: "Card Shop - Convites › 15x20; Card Shop - Trifold Especiais › 10x15; Christmas Cards › Christmas Cover Premium; Convites › Postal 15x20 em True White Matte; Cartões › Cartão 10 x 15 cm", teste: n => /card shop|christmas cards ›|christmas cover premium|christmas photo card set|postal|^cartoes ›/.test(n) },
+    // Convites, Trifold e Postais Especiais: OFFSET › CARTÕES como o resto do Card Shop, mesmo em Gesso (1.13.16, decisão
+    // do utilizador, 2026-12-05; entre a 1.12 e a 1.13.15 iam para ESAG quando o "Tipo de Papel" era Gesso).
+    // O Card Shop é sempre CARTÕES, seja qual for o acabamento ou o papel (Tintoretto Gesso incluído): tem de ficar antes da regra dos calendários
+    { quando: "contém «card shop», «christmas cards ›», «christmas cover premium», «christmas photo card set», «postal», ou é da categoria «Cartões ›»", processo: "OFFSET", sub: "CARTOES", exemplos: "Card Shop - Convites › 15x20; Card Shop - Trifold Especiais › 10x15; Card Shop - Postais Especiais › 15x20 (Horizontal); Christmas Cards › Christmas Cover Premium; Convites › Postal 15x20 em True White Matte; Cartões › Cartão 10 x 15 cm", teste: n => /card shop|christmas cards ›|christmas cover premium|christmas photo card set|postal|^cartoes ›/.test(n) },
     { quando: "contém «capas para fotografia», «capa fotos natalicia», «pop cover», «pocket cover» ou «poster a4»", processo: "OFFSET", exemplos: "Capas Para Fotografia › 22x32 (Photo 20x30); Natal › Capa Fotos Natalícia Person. 15x20 (x25); Christmas Pop Cover; Pocket Cover Christmas; Posters › Poster A4 - Frente", teste: n => /capas para fotografia|capa fotos natalicia|pop cover|pocket cover|poster a4/.test(n) },
     // Produtos OMEGA registados a 2026-11-17 (lote "#IMPRESSO"): quadros, molduras e decoração de Natal
     { quando: "contém «acrilico» ou «acrilica»", processo: "OMEGA", exemplos: "Acrílico › 30x45; Quadro em Acrílico › Quadro Acrílico 15 x 20 cm; Molduras Acrílicas 20mm › 15x20; Standup Acrilico - Comunhões › 10x15", teste: n => /acrilic[oa]/.test(n) },
@@ -438,7 +431,7 @@ const Logica = (() => {
     // Calendários (1.10, lote "CALENDARIOS" de 2026-11-17)
     { quando: "contém «calendario de madeira»", processo: "OMEGA", exemplos: "Madeira › Calendário de Madeira 30x30, 30x45", teste: n => /calendario (de )?madeira/.test(n) },
     { quando: "contém «calendar holder» ou «christmas calendar - 15x20»", processo: "OFFSET", sub: "CALENDARIOS", exemplos: "Christmas Calendars › Christmas Calendar Holder - 10x15 (Madeira Clara, Nogal; também a Recarga); Christmas Calendars › Christmas Calendar - 15x20", teste: n => /calendar holder|christmas calendar - 15\s*x\s*20/.test(n) },
-    { quando: "contém «calendario» + poster, parede, mesa ou bolso: depende do acabamento na etiqueta (o Card Shop nunca chega aqui: fica nos CARTÕES ou no ESAG, regras 35 e 36)", processo: "DESCONHECIDO",
+    { quando: "contém «calendario» + poster, parede, mesa ou bolso: depende do acabamento na etiqueta (o Card Shop nunca chega aqui: fica nos CARTÕES, regra 35)", processo: "DESCONHECIDO",
       exemplos: "Poster › Calendário Poster 30x42; Parede › Calendário Parede 30x42, 21x29; Mesa › Calendário Mesa 10x15, 14x14, 21x10; Bolso › Calendário Bolso 5,5x8,5",
       teste: n => /calendario (de )?(poster|parede?|mesa|bolso)|(poster|parede?|mesa|bolso) calendario/.test(n),
       porAcabamento: [
@@ -454,7 +447,7 @@ const Logica = (() => {
     { quando: "é da categoria «Press Print ›» e contém «30x40» ou «15x20», «frente e verso» e «tintoretto gesso»", processo: "ESAG", exemplos: "Press Print › 30x40-Imp. Frente e Verso - Tintoretto Gesso; Press Print › 15x20-Imp. Frente e Verso - Tintoretto Gesso",
       teste: n => /^press print ›/.test(n) && /(30\s*x\s*40|15\s*x\s*20)/.test(n) && /frente e verso/.test(n) && /tintoretto gesso/.test(n) },
     // Calendário Standup (1.13.8, a pedido do utilizador, 2026-11-27). Regra estreita: só o 20x15 da categoria Standup;
-    // outro tamanho fica "Por confirmar". O "Standup Acrilico" é OMEGA (regra 38, antes desta).
+    // outro tamanho fica "Por confirmar". O "Standup Acrilico" é OMEGA (regra 37, antes desta).
     { quando: "é da categoria «Standup ›» e contém «calendario standup 20x15»", processo: "ESAG", exemplos: "Standup › Calendário Standup 20x15",
       teste: n => /^standup ›/.test(n) && /calendario standup 20\s*x\s*15/.test(n) },
   ];
@@ -509,7 +502,7 @@ const Logica = (() => {
       }
       // Por acabamento (1.10): ex. calendário poster em True White -> OFFSET › CALENDÁRIOS, em Gesso -> ESAG.
       // Sem acabamento lido, ou com um acabamento sem regra: "Por confirmar" (nunca adivinhar).
-      // Com "campo: 'papel'" (1.12, Convites Especiais) lê-se o "Tipo de Papel" em vez do "Acabamento"; com
+      // Com "campo: 'papel'" (1.12; usado pelos Convites Especiais até à 1.13.15, hoje por nenhuma regra) lê-se o "Tipo de Papel" em vez do "Acabamento"; com
       // "senao", um valor lido sem regra vai para esse destino (sem valor lido continua "Por confirmar").
       if (r.porAcabamento) {
         const campo = r.campo || "acabamento";
@@ -624,7 +617,7 @@ const Logica = (() => {
   }
   // Produtos cujo processo depende de um campo da etiqueta: "material" (1.6, regra com "porMaterial",
   // ex. ornamentos), "acabamento" (1.10, regra com "porAcabamento", ex. calendários) ou "papel" (1.12, regra com
-  // "campo: 'papel'", ex. Convites Especiais). Os outros: null.
+  // "campo: 'papel'"; hoje nenhuma). Os outros: null.
   function campoDaEtiqueta(nomePasta) {
     const n = normalizar(lerNomeProduto(nomePasta).nome);
     const r = REGRAS.find(x => x.teste(n));
@@ -652,7 +645,7 @@ const Logica = (() => {
   const materialDaEtiqueta = texto => campoEtiqueta(texto, "tipo de material");
   // "Acabamento:" na etiqueta (1.10): "True White", "Sirio Ice White", "Tintoretto Gesso"…
   const acabamentoDaEtiqueta = texto => campoEtiqueta(texto, "acabamento");
-  // "Tipo de Papel:" na etiqueta (1.12, Convites Especiais): "Tintoretto Gesso"…
+  // "Tipo de Papel:" na etiqueta (1.12; os Convites Especiais deixaram de o usar na 1.13.16): "Tintoretto Gesso"…
   const papelDaEtiqueta = texto => campoEtiqueta(texto, "tipo de papel");
 
   // O texto depois do número na pasta da encomenda, sem "URGENTE": "6537695_1526206 - Capa Fotos Natalícia (x25)"

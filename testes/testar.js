@@ -231,48 +231,37 @@ if (Logica.ordemEtiquetas([{ ficheiro: "6534871_1519619_complete.pdf" }, { fiche
 if (Logica.produtosDaEncomenda("6534871_1519619", [], [], [{ ficheiro: "6534871_1519619_complete.pdf", qtd: 1 }]).length) falhar("complete.pdf deu um produto");
 console.log("ok  calendários (acabamento → OFFSET › CALENDÁRIOS / ESAG; madeira → OMEGA; complete.pdf ignorado)");
 
-// ---------------------------------------------------------------- Convites / Trifold Especiais pelo tipo de papel (1.12)
-// Decisão do utilizador (2026-11-23): em Gesso -> ESAG; noutro papel -> OFFSET › CARTÕES; sem papel lido -> Por confirmar.
-// Também os Postais Especiais (etiqueta 6539847_1531785).
-// Texto como o pdf.js da app o tira das etiquetas reais 6540634_1534317 e 6525862_1502054.
+// ---------------------------------------------------------------- Convites / Trifold / Postais Especiais (1.13.16)
+// Decisão do utilizador (2026-12-05): são OFFSET › CARTÕES como o resto do Card Shop, mesmo em Gesso (entre a 1.12 e a
+// 1.13.15 iam para ESAG pelo "Tipo de Papel"). Já não dependem da etiqueta. O papelDaEtiqueta continua a ler o campo.
 const etqConvite = ["Item   Produtos   Acabamentos   Qtd ", "2962723   ... - Card Shop - Convites Especiais - 15x15 (Qtd. Min. 4) ",
-  "Tipo de Papel: ", "Design: ", "Correção de cor: ", "Tintoretto Gesso", "Cookie", "Não", "8 ",
-  "Ficheiros de:   6540634_1534317 - 15x15 (Ctd. Min. 4)"].join("\n");
+  "Tipo de Papel: ", "Design: ", "Correção de cor: ", "Tintoretto Gesso", "Cookie", "Não", "8 "].join("\n");
 const etqTrifold = ["Item   Produtos   Acabamentos   Qtd ", "2896527   ...o - Card Shop - Trifold Especiais - 10x15 (Qtd. Min. 2) ",
   "Tipo de Papel: ", "Design: ", "Envelope: ", "Correção de cor: ", "Tintoretto Gesso", "Curve", "Sim", "Não", "20 "].join("\n");
 for (const t of [etqConvite, etqTrifold])
   if (Logica.papelDaEtiqueta(t) !== "Tintoretto Gesso") falhar(`papelDaEtiqueta deu ${Logica.papelDaEtiqueta(t)}`);
 if (Logica.acabamentoDaEtiqueta(etqConvite) !== null) falhar("acabamentoDaEtiqueta não devia ler o Tipo de Papel");
 if (Logica.papelDaEtiqueta(etqAc("True White")) !== null) falhar("papelDaEtiqueta inventou um papel numa etiqueta de calendário");
-const esp = (nome, papel) => { const r = Logica.classificar(nome, papel === undefined ? null : { papel }); return `${r.processo}${r.sub ? "/" + r.sub : ""}`; };
-const casosEsp = [
-  ["Card Shop - Convites Especiais › 15x15 (Qtd. Min. 4)", "Tintoretto Gesso", "ESAG"],
-  ["Card Shop - Convites Especiais #U203a 15x15 (Qtd. Min. 4)", "Gesso", "ESAG"],
-  ["Card Shop - Trifold Especiais › 10x15 (Qtd. Min. 2)", "Tintoretto Gesso", "ESAG"],
-  ["Card Shop - Postais Especiais › 15x20 (Horizontal) (Qtd. Min. 4)", "Tintoretto Gesso", "ESAG"],
-  ["Card Shop - Postais Especiais › 20x10 (Horizontal) (Qtd. Min. 6)", "Gesso", "ESAG"],
-  ["Card Shop - Postais Especiais › 20x10 (Horizontal) (Qtd. Min. 6)", "True White", "OFFSET/CARTOES"],
-  ["Card Shop - Convites Especiais › 15x15 (Qtd. Min. 4)", "True White", "OFFSET/CARTOES"],   // outro papel: continua nos CARTÕES
-  ["Card Shop - Trifold Especiais › 10x15 (Qtd. Min. 2)", "Sirio Ice White", "OFFSET/CARTOES"],
-  ["Card Shop - Convites Especiais › 15x15 (Qtd. Min. 4)", undefined, "DESCONHECIDO"],      // sem etiqueta: nunca adivinhar
-  ["Card Shop - Trifold Especiais › 10x15 (Qtd. Min. 2)", undefined, "DESCONHECIDO"],
-  ["Card Shop - Convites Especiais › 15x15 (Qtd. Min. 4)", "", "DESCONHECIDO"],
-  // O "Acabamento" não conta para estes; e o papel não muda o resto do Card Shop nem os calendários
-  ["Card Shop - Convites Especiais › 15x15 (Qtd. Min. 4)", null, "DESCONHECIDO"],
-  ["Card Shop - Convites › 15x20 (Vertical - Qtd. Min. 8)", "Tintoretto Gesso", "OFFSET/CARTOES"],
-  ["Card Shop - Convites Dípticos › 15x15 Díptico (Qtd. Min. 8)", "Tintoretto Gesso", "OFFSET/CARTOES"],
-  ["Poster › Calendário Poster 30x42", "Tintoretto Gesso", "DESCONHECIDO"],
-];
-for (const [nome, papel, esperado] of casosEsp) if (esp(nome, papel) !== esperado) falhar(`"${nome}" em papel ${papel} devia ser ${esperado} (deu ${esp(nome, papel)})`);
-if (cal("Card Shop - Convites Especiais › 15x15 (Qtd. Min. 4)", "Tintoretto Gesso") !== "DESCONHECIDO") falhar("Convites Especiais: o Acabamento não pode substituir o Tipo de Papel");
-if (Logica.campoDaEtiqueta("Card Shop - Convites Especiais › 15x15 (Qtd. Min. 4)") !== "papel"
-  || Logica.campoDaEtiqueta("Card Shop - Trifold Especiais › 10x15 (Qtd. Min. 2)") !== "papel"
-  || Logica.campoDaEtiqueta("Card Shop - Postais Especiais › 15x20 (Horizontal) (Qtd. Min. 4)") !== "papel"
-  || Logica.campoDaEtiqueta("Card Shop - Convites › 15x20 (Vertical - Qtd. Min. 8)") !== null) falhar("campoDaEtiqueta (papel)");
+const esp = (nome, etq) => { const r = Logica.classificar(nome, etq); return `${r.processo}${r.sub ? "/" + r.sub : ""}`; };
+const especiais = ["Card Shop - Convites Especiais › 15x15 (Qtd. Min. 4)", "Card Shop - Convites Especiais #U203a 15x15 (Qtd. Min. 4)",
+  "Card Shop - Trifold Especiais › 10x15 (Qtd. Min. 2)", "Card Shop - Postais Especiais › 15x20 (Horizontal) (Qtd. Min. 4)",
+  "Card Shop - Postais Especiais › 20x10 (Horizontal) (Qtd. Min. 6)"];
+const etiquetasEsp = [undefined, null, { papel: "Tintoretto Gesso" }, { papel: "Gesso" }, { papel: "True White" }, { papel: "" },
+  { acabamento: "Tintoretto Gesso" }, { papel: "Sirio Ice White", acabamento: "Gesso" }];
+for (const nome of especiais) {
+  for (const etq of etiquetasEsp) if (esp(nome, etq) !== "OFFSET/CARTOES")
+    falhar(`"${nome}" com etiqueta ${JSON.stringify(etq)} devia ser OFFSET/CARTOES (deu ${esp(nome, etq)})`);
+  if (Logica.campoDaEtiqueta(nome) !== null) falhar(`campoDaEtiqueta("${nome}") devia ser null: já não depende da etiqueta`);
+}
+// O resto do Card Shop continua nos CARTÕES e os calendários continuam pelo acabamento
+for (const nome of ["Card Shop - Convites › 15x20 (Vertical - Qtd. Min. 8)", "Card Shop - Convites Dípticos › 15x15 Díptico (Qtd. Min. 8)",
+  "Card Shop - Trifold › 10x15 (Qtd. Min. 2)", "Card Shop - Postais › 15x20 (Horizontal)", "Convites › Postal 15x20 em True White Matte"])
+  if (esp(nome, { papel: "Tintoretto Gesso", acabamento: "Tintoretto Gesso" }) !== "OFFSET/CARTOES") falhar(`"${nome}" devia ser OFFSET/CARTOES`);
+if (esp("Poster › Calendário Poster 30x42", { papel: "Tintoretto Gesso" }) !== "DESCONHECIDO") falhar("o papel não pode decidir um calendário");
 const etqPostal = ["Item   Produtos   Acabamentos   Qtd ", "2958005   ... - Postais Especiais - 15x20 (Horizontal) (Qtd. Min. 4) ",
   "Tipo de Papel: ", "Design: ", "Correção de cor: ", "Tintoretto Gesso", "Cookie", "Não", "68 "].join("\n");
 if (Logica.papelDaEtiqueta(etqPostal) !== "Tintoretto Gesso") falhar(`papelDaEtiqueta (postal) deu ${Logica.papelDaEtiqueta(etqPostal)}`);
-console.log("ok  Convites / Trifold / Postais Especiais (Gesso → ESAG; outro papel → OFFSET › CARTÕES)");
+console.log("ok  Convites / Trifold / Postais Especiais (sempre OFFSET › CARTÕES, mesmo em Gesso)");
 
 // ---------------------------------------------------------------- álbuns por categoria (1.13)
 // A categoria é o nome do produto sem o "FPX", em maiúsculas. Casos do lote "zzOUTROS" (separação manual do
