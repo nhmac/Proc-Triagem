@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.13.14
+- **Versão atual:** web 1.13.15
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -294,7 +294,7 @@ Ornamento e a Bola de Natal são ambos da categoria Natal.
 | 49 | contém `modern wall frame` ou `frame digital`, ou da categoria `Christmas Products ›` ou `K-Line ›` | OMEGA | Comunhões › Modern Wall Frame Comunhões 40x40; Christmas Decor › Christmas Desk Frame Digital 20x20; Christmas Decor › Christmas Frame Digital 30x40 - Double; Christmas Products › Casa, Presente; K-Line › Tamanho não Standard |
 | 50 | contém `paper folio armonia` | OFFSET | Comunhões › Paper Folio Armonia (1.13.1) |
 | 51 | contém `estrela de natal` (não são os Ornamentos nem os Ímãs de Natal em estrela, que são OMEGA) | OFFSET | Christmas Gifts › Estrela de Natal (1.13.3) |
-| 52 | da categoria `Press Print ›` e contém `30x40`, `frente e verso` e `tintoretto gesso` (regra estreita: outro Press Print fica Por confirmar) | ESAG | Press Print › 30x40-Imp. Frente e Verso - Tintoretto Gesso (1.13.6) |
+| 52 | da categoria `Press Print ›` e contém `30x40` ou `15x20`, `frente e verso` e `tintoretto gesso` (regra estreita: outro Press Print fica Por confirmar) | ESAG | Press Print › 30x40-Imp. Frente e Verso - Tintoretto Gesso (1.13.6); Press Print › 15x20-Imp. Frente e Verso - Tintoretto Gesso (1.13.15) |
 | 53 | da categoria `Standup ›` e contém `calendario standup 20x15` (regra estreita: outro tamanho fica Por confirmar) | ESAG | Standup › Calendário Standup 20x15 (1.13.8) |
 | — | nenhuma regra bate | **Por confirmar** | |
 
@@ -498,6 +498,9 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.13.15** (2026-12-05): "Press Print › 15x20-Imp. Frente e Verso - Tintoretto Gesso" → ESAG (regra 52, junto do 30x40), a
+  pedido do utilizador; antes ficava "Por confirmar". Regra estreita: outro tamanho ou outro papel de Press Print continua
+  "Por confirmar". Não depende da etiqueta.
 - **1.13.14** (2026-12-04): **"Copiar nºs" adaptado ao Windows 11**, a pedido do utilizador: limite de 958 caracteres
   (o testado a 2026-11-17); quando não cabe, copia por partes equilibradas, um clique por parte ("Copiar nºs · 1 de 2").
   Os grupos de 23 IDs / 400 caracteres (Windows 10) não mudaram. Lógica: `partesWindows11`, `LIMITE_PESQUISA_W11`.
@@ -948,6 +951,9 @@ confirmado pelo utilizador; as almofadas foram corrigidas na 1.1.
 | Press Print #U203a 30x40-Imp. Frente e Verso - Tintoretto Gesso | ESAG |
 | Press Print › 30x40-Imp. Frente e Verso - True White | DESCONHECIDO |
 | Press Print › 20x30-Imp. Frente e Verso - Tintoretto Gesso | DESCONHECIDO |
+| Press Print › 15x20-Imp. Frente e Verso - Tintoretto Gesso | ESAG |
+| Press Print #U203a 15x20-Imp. Frente e Verso - Tintoretto Gesso | ESAG |
+| Press Print › 15x20-Imp. Frente e Verso - True White | DESCONHECIDO |
 | Standup › Calendário Standup 20x15 | ESAG |
 | Standup #U203a Calend#U00e1rio Standup 20x15 | ESAG |
 | Standup › Calendário Standup 15x20 | DESCONHECIDO |
