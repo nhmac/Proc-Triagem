@@ -280,7 +280,7 @@
 
     <div class="rodape">
       <button class="btn-principal" id="btn-analisar" type="button">Analisar</button>
-      <div class="versao">Versão web 1.13.19</div>
+      <div class="versao">Versão web 1.13.20</div>
     </div>
   </aside>
 
@@ -418,7 +418,7 @@ const Logica = (() => {
     // Convites, Trifold e Postais Especiais: OFFSET › CARTÕES como o resto do Card Shop, mesmo em Gesso (1.13.16, decisão
     // do utilizador, 2026-12-05; entre a 1.12 e a 1.13.15 iam para ESAG quando o "Tipo de Papel" era Gesso).
     // O Card Shop é sempre CARTÕES, seja qual for o acabamento ou o papel (Tintoretto Gesso incluído): tem de ficar antes da regra dos calendários
-    { quando: "contém «card shop», «christmas cards ›», «christmas cover premium», «christmas photo card set», «postal», ou é da categoria «Cartões ›»", processo: "OFFSET", sub: "CARTOES", exemplos: "Card Shop - Convites › 15x20; Card Shop - Trifold Especiais › 10x15; Card Shop - Postais Especiais › 15x20 (Horizontal); Christmas Cards › Christmas Cover Premium; Convites › Postal 15x20 em True White Matte; Cartões › Cartão 10 x 15 cm", teste: n => /card shop|christmas cards ›|christmas cover premium|christmas photo card set|postal|^cartoes ›/.test(n) },
+    { quando: "contém «card shop», «christmas cards ›», «christmas cover premium», «christmas photo card set», «photo card comunhoes», «postal», ou é da categoria «Cartões ›»", processo: "OFFSET", sub: "CARTOES", exemplos: "Card Shop - Convites › 15x20; Card Shop - Trifold Especiais › 10x15; Card Shop - Postais Especiais › 15x20 (Horizontal); Christmas Cards › Christmas Cover Premium; Comunhões › Photo Card Comunhões 10x15; Convites › Postal 15x20 em True White Matte; Cartões › Cartão 10 x 15 cm", teste: n => /card shop|christmas cards ›|christmas cover premium|christmas photo card set|photo card comunhoes|postal|^cartoes ›/.test(n) },
     { quando: "contém «capas para fotografia», «capa fotos natalicia», «pop cover», «pocket cover» ou «poster a4»", processo: "OFFSET", exemplos: "Capas Para Fotografia › 22x32 (Photo 20x30); Natal › Capa Fotos Natalícia Person. 15x20 (x25); Christmas Pop Cover; Pocket Cover Christmas; Posters › Poster A4 - Frente", teste: n => /capas para fotografia|capa fotos natalicia|pop cover|pocket cover|poster a4/.test(n) },
     // Produtos OMEGA registados a 2026-11-17 (lote "#IMPRESSO"): quadros, molduras e decoração de Natal
     { quando: "contém «acrilico» ou «acrilica»", processo: "OMEGA", exemplos: "Acrílico › 30x45; Quadro em Acrílico › Quadro Acrílico 15 x 20 cm; Molduras Acrílicas 20mm › 15x20; Standup Acrilico - Comunhões › 10x15", teste: n => /acrilic[oa]/.test(n) },

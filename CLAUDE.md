@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.13.19
+- **Versão atual:** web 1.13.20
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -226,7 +226,7 @@ O resumo mostra a contagem do subprocesso por baixo do processo, e a pesquisa de
 
 | Chave | Nome | Processo | Produtos |
 |---|---|---|---|
-| `CARTOES` | CARTÕES | OFFSET | Cartões de Visita; Card Shop (convites, postais, trifold…); Christmas Cards; Postal True White Matte; Cartões › Cartão 10 x 15 cm (1.9) — Cartões Visita › Cartões de Visita (regras 35 e 43); Convites, Trifold e Postais Especiais, mesmo em Gesso (regra 35, 1.13.16) |
+| `CARTOES` | CARTÕES | OFFSET | Cartões de Visita; Card Shop (convites, postais, trifold…); Christmas Cards; Postal True White Matte; Cartões › Cartão 10 x 15 cm (1.9); Comunhões › Photo Card Comunhões 10x15 (1.13.20) — Cartões Visita › Cartões de Visita (regras 35 e 43); Convites, Trifold e Postais Especiais, mesmo em Gesso (regra 35, 1.13.16) |
 
 | `CALENDARIOS` | CALENDÁRIOS | OFFSET | Calendários Poster, Parede, Mesa e Bolso em True White ou Sirio Ice White; Christmas Calendar Holder (e a Recarga) (1.10); Christmas Calendar - 15x20 (1.10.1) — regras 45 e 46 |
 
@@ -277,7 +277,7 @@ Ornamento e a Bola de Natal são ambos da categoria Natal.
 | 32 | contém `peluche`, `coelhinho`, `reninha`, `sapinho`, `ursinho` ou as palavras `rena`, `sapo` | GIFTS | Coelhinho Bunny, Reninha Knut, Rena Knut, Sapinho Paddy, Sapo Paddy, Ursinho Barney |
 | 33 | contém `caderno` | OFFSET | Cadernos › Caderno A5 |
 | 34 | contém `sticker` | OFFSET | Sticker › Sticker - Circulo 5x5 |
-| 35 | contém `card shop` (os Especiais incluídos, mesmo em Gesso: 1.13.16), `christmas cards ›`, `christmas cover premium`, `christmas photo card set`, `postal`, ou é da categoria `Cartões ›` | OFFSET › CARTÕES | Card Shop - Convites › 15x20; Card Shop - Trifold Especiais › 10x15; Christmas Cards › Christmas Cover Premium; Convites › Postal 15x20 em True White Matte; Cartões › Cartão 10 x 15 cm |
+| 35 | contém `card shop` (os Especiais incluídos, mesmo em Gesso: 1.13.16), `christmas cards ›`, `christmas cover premium`, `christmas photo card set`, `photo card comunhoes`, `postal`, ou é da categoria `Cartões ›` | OFFSET › CARTÕES | Card Shop - Convites › 15x20; Card Shop - Trifold Especiais › 10x15; Christmas Cards › Christmas Cover Premium; Comunhões › Photo Card Comunhões 10x15 (1.13.20); Convites › Postal 15x20 em True White Matte; Cartões › Cartão 10 x 15 cm |
 | 36 | contém `capas para fotografia`, `capa fotos natalicia`, `pop cover`, `pocket cover` ou `poster a4` | OFFSET | Capas Para Fotografia › 22x32 (Photo 20x30); Natal › Capa Fotos Natalícia Person. 15x20 (x25); Christmas Pop Cover; Pocket Cover Christmas; Posters › Poster A4 - Frente |
 | 37 | contém `acrilico` ou `acrilica` | OMEGA | Acrílico › 30x45; Quadro em Acrílico › Quadro Acrílico 15 x 20 cm; Molduras Acrílicas 20mm › 15x20; Standup Acrilico - Comunhões › 10x15 |
 | 38 | contém `madeira natural`, `quadro em madeira`, `folio de madeira` ou `wood edge panel` | OMEGA | Madeira Natural › 30x30; Quadro em Madeira › Quadro em Madeira 30 x 45 cm; Fólio de Madeira › 10x15; Wood Edge Panel › 40x60 |
@@ -497,6 +497,8 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.13.20** (2026-12-14): "Comunhões › Photo Card Comunhões 10x15" → OFFSET › CARTÕES (regra 35, `photo card comunhoes`), a pedido do
+  utilizador; antes ficava "Por confirmar". Vale para qualquer tamanho do Photo Card Comunhões. Não depende da etiqueta.
 - **1.13.19** (2026-12-11): "Moldura Aconcágua › Moldura Aconcágua 20x25" e "Moldura Gauri › Moldura Gauri 10 x 15 cm / 15 x 20 cm" →
   OMEGA (regra 40, Aconcágua e Gauri), a pedido do utilizador; antes ficavam "Por confirmar". Não depende da etiqueta.
 - **1.13.18** (2026-12-09): "Moldura Estate › Moldura Estate 30 x 45 cm" → OMEGA (regra 40, Estate), a pedido do utilizador; antes ficava
@@ -998,3 +1000,5 @@ confirmado pelo utilizador; as almofadas foram corrigidas na 1.1.
 | Moldura Aconc#U00e1gua #U203a Moldura Aconc#U00e1gua 20x25 | OMEGA |
 | Moldura Gauri › Moldura Gauri 10 x 15 cm | OMEGA |
 | Moldura Gauri › Moldura Gauri 15 x 20 cm | OMEGA |
+| Comunhões › Photo Card Comunhões 10x15 | OFFSET |
+| Comunhões #U203a Photo Card Comunh#U00f5es 10x15 | OFFSET |
