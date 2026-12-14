@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.13.20
+- **Versão atual:** web 1.13.21
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -497,6 +497,9 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.13.21** (2026-12-14): o nome dos botões "Copiar nºs" (cartões dos processos, blocos dos subprocessos e cartões do
+  separador Álbuns) passa a acabar em "🞄 Apenas Windows 11" ("Copiar nºs 🞄 Apenas Windows 11", ou "Copiar nºs · 1 de 2 🞄
+  Apenas Windows 11"), a pedido do utilizador. Só muda o texto do botão.
 - **1.13.20** (2026-12-14): "Comunhões › Photo Card Comunhões 10x15" → OFFSET › CARTÕES (regra 35, `photo card comunhoes`), a pedido do
   utilizador; antes ficava "Por confirmar". Vale para qualquer tamanho do Photo Card Comunhões. Não depende da etiqueta.
 - **1.13.19** (2026-12-11): "Moldura Aconcágua › Moldura Aconcágua 20x25" e "Moldura Gauri › Moldura Gauri 10 x 15 cm / 15 x 20 cm" →

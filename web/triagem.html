@@ -280,7 +280,7 @@
 
     <div class="rodape">
       <button class="btn-principal" id="btn-analisar" type="button">Analisar</button>
-      <div class="versao">Versão web 1.13.20</div>
+      <div class="versao">Versão web 1.13.21</div>
     </div>
   </aside>
 
@@ -1307,12 +1307,12 @@ function criarProgresso(el, tituloBase = document.title) {
   // Pesquisa no Explorador + tabela das encomendas de um conjunto de linhas (um processo ou um subprocesso)
   // "Copiar nºs" (Windows 11, 1.13.14): a pesquisa de todos os grupos do cartão junta (os mesmos IDs, pela mesma
   // ordem). Se passar do limite do Windows 11, o botão copia por partes: "Copiar nºs · 1 de 2", e cada clique copia a
-  // parte seguinte (depois da última volta à primeira).
+  // parte seguinte (depois da última volta à primeira). Desde a 1.13.21 o nome do botão acaba em "🞄 Apenas Windows 11".
   function botaoCopiarNums(pastas, nomeEstado) {
     const partes = Logica.partesWindows11(pastas.map(p => Logica.orderId(p)));
     const n = partes.length;
     let i = 0;
-    const rotulo = () => n > 1 ? `Copiar nºs · ${i + 1} de ${n}` : "Copiar nºs";
+    const rotulo = () => (n > 1 ? `Copiar nºs · ${i + 1} de ${n}` : "Copiar nºs") + " 🞄 Apenas Windows 11";
     const botao = el("button", { className: "btn pequeno", type: "button", textContent: rotulo(),
       title: n > 1 ? `Não cabe numa só pesquisa do Windows 11: ${n} partes, um clique por parte` : "Pesquisa de todos os grupos numa só linha (Windows 11)" });
     let volta = 0;
