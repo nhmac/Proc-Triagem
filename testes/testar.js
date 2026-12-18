@@ -347,7 +347,8 @@ if (Logica.produtosDaEncomenda("6537695_1526206 - Capa Fotos", [], ["Natal › B
 // Subprocesso CARTÕES (pasta "OFFSET - SUB CATEGORIA CARTÕES") e o resto do OFFSET
 for (const n of ["Card Shop - Convites › 15x20 (Vertical - Qtd. Min. 8)",
   "Christmas Cards › Christmas Cover Premium", "Convites › Postal 15x20 em True White Matte", "Postais › Postal 10x15 em True White Matte",
-  "Cartões › Cartão 10 x 15 cm", "Cartões Visita › Cartões de Visita"]) {
+  "Cartões › Cartão 10 x 15 cm", "Cartões Visita › Cartões de Visita", "Vouchers Marketing › Voucher Marketing",
+  "Vouchers Marketing #U203a Voucher Marketing"]) {
   const r = Logica.classificar(n);
   if (r.processo !== "OFFSET" || r.sub !== "CARTOES") falhar(`"${n}" devia ser OFFSET › CARTÕES (deu ${r.processo} ${r.sub})`);
 }
