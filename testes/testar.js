@@ -161,6 +161,18 @@ const ord = Logica.ordemEtiquetas([{ ficheiro: "3480222_2064810.pdf" }, { fichei
 if (ord !== "3480222_2064810_label.pdf|3480222_2064810.pdf") falhar(`ordemEtiquetas deu ${ord}`);
 // PDF só com o código de barras: sem a linha "Ficheiros de", não dá produto (e passa-se ao seguinte / à imagem)
 if (Logica.produtosDaEtiqueta("*3480222*\n3480222\n").length) falhar("um PDF só com o código de barras deu um produto");
+// Outra loja (1.13.23): "Ficheiros de: <nº>_<id> - <produto>", sem categoria, é o último recurso (depois das imagens)
+const etqSemCat = ["Item Produtos Acabamentos Qtd", "Ficheiros de: 6538939_1529321 - Christmas Calendar - 15x20", "1"].join("\n");
+const semCat = Logica.produtosDaEtiquetaSemCategoria(etqSemCat);
+if (semCat.join("|") !== "Christmas Calendar - 15x20") falhar(`produtosDaEtiquetaSemCategoria deu ${JSON.stringify(semCat)}`);
+if (Logica.produtosDaEtiquetaSemCategoria(etiqueta).length) falhar("produtosDaEtiquetaSemCategoria apanhou uma linha com «›»");
+if (Logica.produtosDaEtiqueta(etqSemCat).length) falhar("produtosDaEtiqueta apanhou uma linha sem «›»");
+if (pe("6538939_1529321", [], [], [], semCat) !== JSON.stringify([{ produto: "Christmas Calendar - 15x20", origem: "etiqueta" }])) falhar(`sem categoria: ${pe("6538939_1529321", [], [], [], semCat)}`);
+if (pe("3480186_2064705", ["x3"], [], fich, semCat) !== JSON.stringify([{ produto: "(x3) - bola natal cores", origem: "imagem" }])) falhar("a imagem devia ganhar à etiqueta sem categoria");
+const peNome = Logica.produtosDaEncomenda("6537695_1526206 - Capa Fotos Natalícia (x25)", [], [], [], semCat);
+if (peNome.length !== 1 || peNome[0].origem !== "encomenda") falhar(`o nome da pasta da encomenda devia ganhar à etiqueta sem categoria: ${JSON.stringify(peNome)}`);
+const rc = Logica.classificar(semCat[0]);
+if (rc.processo !== "OFFSET" || rc.sub !== "CALENDARIOS") falhar(`"${semCat[0]}" deu ${rc.processo}/${rc.sub}`);
 console.log("ok  encomendas sem pasta de produto (etiqueta e imagem)");
 
 // ---------------------------------------------------------------- material da etiqueta (1.6)

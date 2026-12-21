@@ -280,7 +280,7 @@
 
     <div class="rodape">
       <button class="btn-principal" id="btn-analisar" type="button">Analisar</button>
-      <div class="versao">Versão web 1.13.22</div>
+      <div class="versao">Versão web 1.13.23</div>
     </div>
   </aside>
 
@@ -418,8 +418,8 @@ const Logica = (() => {
     // Convites, Trifold e Postais Especiais: OFFSET › CARTÕES como o resto do Card Shop, mesmo em Gesso (1.13.16, decisão
     // do utilizador, 2026-12-05; entre a 1.12 e a 1.13.15 iam para ESAG quando o "Tipo de Papel" era Gesso).
     // O Card Shop é sempre CARTÕES, seja qual for o acabamento ou o papel (Tintoretto Gesso incluído): tem de ficar antes da regra dos calendários
-    { quando: "contém «card shop», «christmas cards ›», «christmas cover premium», «christmas photo card set», «photo card comunhoes», «postal», ou é da categoria «Cartões ›»", processo: "OFFSET", sub: "CARTOES", exemplos: "Card Shop - Convites › 15x20; Card Shop - Trifold Especiais › 10x15; Card Shop - Postais Especiais › 15x20 (Horizontal); Christmas Cards › Christmas Cover Premium; Comunhões › Photo Card Comunhões 10x15; Convites › Postal 15x20 em True White Matte; Cartões › Cartão 10 x 15 cm", teste: n => /card shop|christmas cards ›|christmas cover premium|christmas photo card set|photo card comunhoes|postal|^cartoes ›/.test(n) },
-    { quando: "contém «capas para fotografia», «capa fotos natalicia», «pop cover», «pocket cover» ou «poster a4»", processo: "OFFSET", exemplos: "Capas Para Fotografia › 22x32 (Photo 20x30); Natal › Capa Fotos Natalícia Person. 15x20 (x25); Christmas Pop Cover; Pocket Cover Christmas; Posters › Poster A4 - Frente", teste: n => /capas para fotografia|capa fotos natalicia|pop cover|pocket cover|poster a4/.test(n) },
+    { quando: "contém «card shop», «christmas cards ›», «christmas cover premium», «christmas photo card set», «photo card comunhoes», «postal», ou é da categoria «Cartões ›», ou da categoria «Convites ›» ou «Postais ›» e contém «niclas»", processo: "OFFSET", sub: "CARTOES", exemplos: "Card Shop - Convites › 15x20; Card Shop - Trifold Especiais › 10x15; Card Shop - Postais Especiais › 15x20 (Horizontal); Christmas Cards › Christmas Cover Premium; Comunhões › Photo Card Comunhões 10x15; Convites › Postal 15x20 em True White Matte; Cartões › Cartão 10 x 15 cm; Convites › 10x15 (Qtd. Min. 2) - Niclas; Postais › 15x20 (Vertical) (Qtd. Min. 2) - Niclas", teste: n => /card shop|christmas cards ›|christmas cover premium|christmas photo card set|photo card comunhoes|postal|^cartoes ›|^(?:convites|postais) ›.*niclas/.test(n) },
+    { quando: "contém «capas para fotografia», «capa fotos natalicia», «capa de fotos comunhoes», «pop cover», «pocket cover», «poster a4», «poster a3» ou «photo card premium»", processo: "OFFSET", exemplos: "Capas Para Fotografia › 22x32 (Photo 20x30); Natal › Capa Fotos Natalícia Person. 15x20 (x25); Capa de Fotos Comunhões (x25); Christmas Pop Cover; Pocket Cover Christmas; Posters › Poster A4 - Frente; Posters › Poster A3 - Frente; Natal › Christmas Photo Card Premium - Lacre", teste: n => /capas para fotografia|capa fotos natalicia|capa de fotos comunhoes|pop cover|pocket cover|poster a[34]|photo card premium/.test(n) },
     // Produtos OMEGA registados a 2026-11-17 (lote "#IMPRESSO"): quadros, molduras e decoração de Natal
     { quando: "contém «acrilico» ou «acrilica»", processo: "OMEGA", exemplos: "Acrílico › 30x45; Quadro em Acrílico › Quadro Acrílico 15 x 20 cm; Molduras Acrílicas 20mm › 15x20; Standup Acrilico - Comunhões › 10x15", teste: n => /acrilic[oa]/.test(n) },
     { quando: "contém «madeira natural», «quadro em madeira», «folio de madeira» ou «wood edge panel»", processo: "OMEGA", exemplos: "Madeira Natural › 30x30; Quadro em Madeira › Quadro em Madeira 30 x 45 cm; Fólio de Madeira › 10x15; Wood Edge Panel › 40x60", teste: n => /madeira natural|quadro em madeira|folio de madeira|wood edge panel/.test(n) },
@@ -595,9 +595,21 @@ const Logica = (() => {
     }
     return [...vistos];
   }
+  // Outra loja (1.13.23): "Ficheiros de: 6538939_1529321 - Christmas Calendar - 15x20" -> "Christmas Calendar - 15x20".
+  // Sem "›", não serve ao produtosDaEtiqueta(); só se usa quando nem a etiqueta "Categoria › Produto", nem a pasta da
+  // encomenda, nem as imagens dão o produto.
+  function produtosDaEtiquetaSemCategoria(texto) {
+    const vistos = new Set();
+    for (const l of String(texto ?? "").split(/\r?\n/).map(l => l.replace(/\s+/g, " ").trim())) {
+      const m = /^Ficheiros de:? ?\d+_\d+ ?- ?(.+)$/i.exec(l);
+      if (m && !/[›>]/.test(m[1])) vistos.add(m[1].trim());
+    }
+    return [...vistos];
+  }
   // As pastas de produto de uma encomenda: [{ produto, origem }], origem "pasta", "etiqueta" ou "imagem".
   // subpastas: nomes das subpastas; daEtiqueta: produtos lidos da etiqueta; ficheiros: [{ ficheiro, qtd }]
-  function produtosDaEncomenda(pastaEnc, subpastas, daEtiqueta = [], ficheiros = []) {
+  // semCategoria (1.13.23): "Ficheiros de: <nº>_<id> - <produto>" da etiqueta, o último recurso (depois das imagens)
+  function produtosDaEncomenda(pastaEnc, subpastas, daEtiqueta = [], ficheiros = [], semCategoria = []) {
     const reais = subpastas.filter(s => !qtdDaPasta(s));
     if (reais.length) return reais.map(s => ({ produto: s, origem: "pasta" }));
     const qtd = Math.max(1, ...subpastas.map(qtdDaPasta));
@@ -613,6 +625,7 @@ const Logica = (() => {
       const produto = q > 1 ? `(x${q}) - ${nome}` : nome;
       vistos.set(produto, { produto, origem: "imagem" });
     }
+    if (!vistos.size) for (const p of semCategoria) vistos.set(p, { produto: comQtd(p), origem: "etiqueta" });
     return [...vistos.values()];
   }
   // Produtos cujo processo depende de um campo da etiqueta: "material" (1.6, regra com "porMaterial",
@@ -776,7 +789,7 @@ const Logica = (() => {
     CATEGORIAS_ALBUNS, ALBUNS_FOTOLIBRO_PLUS, SIGNATURE, OFFSET_ALBUNS, ehAlbum, destinoAlbum, ehPastaCategoriaAlbum, ehEncomendaAlbum, planoAlbuns,
     PROCESSOS, SUBPROCESSOS, ORDEM, REGRAS, REGRAS_BMJCP, EXCECOES_BMJCP, normalizar, lerNomeProduto, classificar,
     ehPastaEncomenda, pareceEncomenda, orderId, qtdDaPasta, ehEtiqueta, produtoDaImagem, produtosDaEtiqueta,
-    produtosDaEncomenda, semPastaDeProduto, ordemEtiquetas, produtoDoNomeDaEncomenda, precisaMaterial, campoDaEtiqueta, materialDaEtiqueta, acabamentoDaEtiqueta, papelDaEtiqueta, gruposPesquisa, pesquisaCompleta, partesWindows11, LIMITE_PESQUISA_W11, LIMITE_PESQUISA, MAX_IDS_GRUPO,
+    produtosDaEncomenda, produtosDaEtiquetaSemCategoria, semPastaDeProduto, ordemEtiquetas, produtoDoNomeDaEncomenda, precisaMaterial, campoDaEtiqueta, materialDaEtiqueta, acabamentoDaEtiqueta, papelDaEtiqueta, gruposPesquisa, pesquisaCompleta, partesWindows11, LIMITE_PESQUISA_W11, LIMITE_PESQUISA, MAX_IDS_GRUPO,
   };
 })();
 </script>
@@ -912,15 +925,16 @@ function criarProgresso(el, tituloBase = document.title) {
   // ordem de Logica.ordemEtiquetas (primeiro o "_label.pdf"); um PDF sem a linha "Ficheiros de …" (por
   // exemplo, só com o código de barras da encomenda) não conta, e passa-se ao seguinte. Sem nenhum, a imagem.
   async function lerEtiquetas(ficheiros) {
-    let lida = false;
+    let lida = false, semCategoria = [];
     for (const f of Logica.ordemEtiquetas(ficheiros)) {
       const texto = await textoDoPdf(await f.obter().catch(() => null));
       if (texto.trim()) lida = true;
       const produtos = Logica.produtosDaEtiqueta(texto);
+      if (!semCategoria.length) semCategoria = Logica.produtosDaEtiquetaSemCategoria(texto);
       const etiqueta = { material: Logica.materialDaEtiqueta(texto), acabamento: Logica.acabamentoDaEtiqueta(texto), papel: Logica.papelDaEtiqueta(texto) };
-      if (produtos.length || etiqueta.material || etiqueta.acabamento || etiqueta.papel) return { lida, produtos, etiqueta };
+      if (produtos.length || etiqueta.material || etiqueta.acabamento || etiqueta.papel) return { lida, produtos, etiqueta, semCategoria };
     }
-    return { lida, produtos: [], etiqueta: null };
+    return { lida, produtos: [], etiqueta: null, semCategoria };
   }
 
   // Os produtos de uma encomenda e, quando algum deles o pede (ex.: ornamentos, calendários), os campos da
@@ -928,7 +942,7 @@ function criarProgresso(el, tituloBase = document.title) {
   async function produtosDaEncomendaUI(enc, subpastas, ficheiros) {
     if (Logica.semPastaDeProduto(subpastas)) {
       const e = await lerEtiquetas(ficheiros);
-      return { produtos: Logica.produtosDaEncomenda(enc, subpastas, e.produtos, ficheiros), etiqueta: e.etiqueta, etiquetaLida: e.lida };
+      return { produtos: Logica.produtosDaEncomenda(enc, subpastas, e.produtos, ficheiros, e.semCategoria), etiqueta: e.etiqueta, etiquetaLida: e.lida };
     }
     const produtos = Logica.produtosDaEncomenda(enc, subpastas);
     if (!produtos.some(p => Logica.precisaMaterial(p.produto))) return { produtos, etiqueta: null, etiquetaLida: true };

@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.13.22
+- **Versão atual:** web 1.13.23
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -160,7 +160,9 @@ não tem nenhuma subpasta além das de quantidade (`x<N>`), o produto lê-se:
    `Ficheiros de Natal › Bola de Natal Brilhante` → `Natal › Bola de Natal Brilhante` (sugestão do
    utilizador: é a fonte certa; o nome da imagem diz só "bola natal cores");
 2. se não houver etiqueta ou ela não tiver essa linha, do **nome da imagem**:
-   `3480186_2064704_bola_natal_cores_0000.jpg` → `bola natal cores`.
+   `3480186_2064704_bola_natal_cores_0000.jpg` → `bola natal cores`;
+3. (1.13.23) o último recurso, depois também do nome da pasta da encomenda (1.9): a linha da etiqueta da outra loja
+   **sem categoria**, `Ficheiros de: 6538939_1529321 - Christmas Calendar - 15x20` → `Christmas Calendar - 15x20`.
 
 A tabela mostra "· lido da etiqueta" ou "· pelo nome da imagem" ao lado do produto. **A quantidade não
 interessa para a separação** (palavras do utilizador); guarda-se só para mostrar. Só se abrem as etiquetas
@@ -226,7 +228,7 @@ O resumo mostra a contagem do subprocesso por baixo do processo, e a pesquisa de
 
 | Chave | Nome | Processo | Produtos |
 |---|---|---|---|
-| `CARTOES` | CARTÕES | OFFSET | Cartões de Visita; Card Shop (convites, postais, trifold…); Christmas Cards; Postal True White Matte; Cartões › Cartão 10 x 15 cm (1.9); Comunhões › Photo Card Comunhões 10x15 (1.13.20); Vouchers Marketing › Voucher Marketing (regra 47, 1.13.22) — Cartões Visita › Cartões de Visita (regras 35 e 43); Convites, Trifold e Postais Especiais, mesmo em Gesso (regra 35, 1.13.16) |
+| `CARTOES` | CARTÕES | OFFSET | Cartões de Visita; Card Shop (convites, postais, trifold…); Christmas Cards; Postal True White Matte; Cartões › Cartão 10 x 15 cm (1.9); Comunhões › Photo Card Comunhões 10x15 (1.13.20); Vouchers Marketing › Voucher Marketing (regra 47, 1.13.22); Convites e Postais Niclas (regra 35, 1.13.23) — Cartões Visita › Cartões de Visita (regras 35 e 43); Convites, Trifold e Postais Especiais, mesmo em Gesso (regra 35, 1.13.16) |
 
 | `CALENDARIOS` | CALENDÁRIOS | OFFSET | Calendários Poster, Parede, Mesa e Bolso em True White ou Sirio Ice White; Christmas Calendar Holder (e a Recarga) (1.10); Christmas Calendar - 15x20 (1.10.1) — regras 45 e 46 |
 
@@ -277,8 +279,8 @@ Ornamento e a Bola de Natal são ambos da categoria Natal.
 | 32 | contém `peluche`, `coelhinho`, `reninha`, `sapinho`, `ursinho` ou as palavras `rena`, `sapo` | GIFTS | Coelhinho Bunny, Reninha Knut, Rena Knut, Sapinho Paddy, Sapo Paddy, Ursinho Barney |
 | 33 | contém `caderno` | OFFSET | Cadernos › Caderno A5 |
 | 34 | contém `sticker` | OFFSET | Sticker › Sticker - Circulo 5x5 |
-| 35 | contém `card shop` (os Especiais incluídos, mesmo em Gesso: 1.13.16), `christmas cards ›`, `christmas cover premium`, `christmas photo card set`, `photo card comunhoes`, `postal`, ou é da categoria `Cartões ›` | OFFSET › CARTÕES | Card Shop - Convites › 15x20; Card Shop - Trifold Especiais › 10x15; Christmas Cards › Christmas Cover Premium; Comunhões › Photo Card Comunhões 10x15 (1.13.20); Convites › Postal 15x20 em True White Matte; Cartões › Cartão 10 x 15 cm |
-| 36 | contém `capas para fotografia`, `capa fotos natalicia`, `pop cover`, `pocket cover` ou `poster a4` | OFFSET | Capas Para Fotografia › 22x32 (Photo 20x30); Natal › Capa Fotos Natalícia Person. 15x20 (x25); Christmas Pop Cover; Pocket Cover Christmas; Posters › Poster A4 - Frente |
+| 35 | contém `card shop` (os Especiais incluídos, mesmo em Gesso: 1.13.16), `christmas cards ›`, `christmas cover premium`, `christmas photo card set`, `photo card comunhoes`, `postal`, ou é da categoria `Cartões ›`, ou da categoria `Convites ›` ou `Postais ›` e contém `niclas` (1.13.23) | OFFSET › CARTÕES | Card Shop - Convites › 15x20; Card Shop - Trifold Especiais › 10x15; Christmas Cards › Christmas Cover Premium; Comunhões › Photo Card Comunhões 10x15 (1.13.20); Convites › Postal 15x20 em True White Matte; Cartões › Cartão 10 x 15 cm; Convites › 10x15 (Qtd. Min. 2) - Niclas; Postais › 15x20 (Vertical) (Qtd. Min. 2) - Niclas |
+| 36 | contém `capas para fotografia`, `capa fotos natalicia`, `capa de fotos comunhoes`, `pop cover`, `pocket cover`, `poster a4`, `poster a3` ou `photo card premium` (1.13.23) | OFFSET | Capas Para Fotografia › 22x32 (Photo 20x30); Natal › Capa Fotos Natalícia Person. 15x20 (x25); Capa de Fotos Comunhões (x25); Christmas Pop Cover; Pocket Cover Christmas; Posters › Poster A4 - Frente; Posters › Poster A3 - Frente; Natal › Christmas Photo Card Premium - Lacre |
 | 37 | contém `acrilico` ou `acrilica` | OMEGA | Acrílico › 30x45; Quadro em Acrílico › Quadro Acrílico 15 x 20 cm; Molduras Acrílicas 20mm › 15x20; Standup Acrilico - Comunhões › 10x15 |
 | 38 | contém `madeira natural`, `quadro em madeira`, `folio de madeira` ou `wood edge panel` | OMEGA | Madeira Natural › 30x30; Quadro em Madeira › Quadro em Madeira 30 x 45 cm; Fólio de Madeira › 10x15; Wood Edge Panel › 40x60 |
 | 39 | contém `dibond`, `aluminio`, `design clear`, `quadro adesivo`, `shapes ›`, `hexagono` ou da categoria `Círculo ›` | OMEGA | Dibond › Tamanho não Standard; Quadro em Alumínio › Quadro alumínio 30x45; Design Clear 15x20; Quadro Adesivo 20x20; Shapes › 30x30 - Círculo; Círculo › Círculo 50x50; Hexágono › Hexágono 30x30 |
@@ -497,6 +499,14 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.13.23** (2026-12-21): o que faltava dos PRs antigos nhmac/Proc-Triagem#1 (1.10.1-1.10.4) e nhmac/Proc-Triagem#3 (1.11.6),
+  que nunca foram juntados ao main e ficaram fechados, a pedido do utilizador: "Capa de Fotos Comunhões (x25)", "Natal › Christmas
+  Photo Card Premium - Lacre" e "Posters › Poster A3 - Frente" → OFFSET (regra 36); "Convites › 10x15 (Qtd. Min. 2) - Niclas" e
+  "Postais › 15x20 (Vertical) (Qtd. Min. 2) - Niclas" → OFFSET › CARTÕES (regra 35, categorias Convites/Postais com "Niclas"; outro
+  convite ou postal sem "Postal" no nome continua "Por confirmar"). Antes ficavam "Por confirmar". Também do PR 1: sem pasta de
+  produto e sem outro modo de saber o produto, lê-se a linha `Ficheiros de: <nº>_<id> - <produto>` da etiqueta (último recurso;
+  antes ficava "sem produto"). O resto dos dois PRs já estava no main por outras versões; o Postal Especial em Gesso → ESAG do PR 3
+  foi substituído pela decisão da 1.13.16 (sempre CARTÕES) e o Paper Folio Armonia ficou OFFSET (1.13.1), não CALENDÁRIOS.
 - **1.13.22** (2026-12-18): "Vouchers Marketing › Voucher Marketing" → OFFSET › CARTÕES (regra 47 com `sub: "CARTOES"`), a pedido do
   utilizador; antes ficava em OFFSET, sem subprocesso. Não depende da etiqueta.
 - **1.13.21** (2026-12-14): o nome dos botões "Copiar nºs" (cartões dos processos, blocos dos subprocessos e cartões do
@@ -1007,3 +1017,11 @@ confirmado pelo utilizador; as almofadas foram corrigidas na 1.1.
 | Moldura Gauri › Moldura Gauri 15 x 20 cm | OMEGA |
 | Comunhões › Photo Card Comunhões 10x15 | OFFSET |
 | Comunhões #U203a Photo Card Comunh#U00f5es 10x15 | OFFSET |
+| Capa de Fotos Comunhões (x25) | OFFSET |
+| Natal › Christmas Photo Card Premium - Lacre | OFFSET |
+| Posters › Poster A3 - Frente | OFFSET |
+| Posters #U203a Poster A3 - Frente | OFFSET |
+| Convites › 10x15 (Qtd. Min. 2) - Niclas | OFFSET |
+| Postais › 15x20 (Vertical) (Qtd. Min. 2) - Niclas | OFFSET |
+| (x2) - Convites › 10x15 (Qtd. Min. 2) - Niclas | OFFSET |
+| Convites › 10x15 (Qtd. Min. 2) | DESCONHECIDO |
