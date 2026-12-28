@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.13.23
+- **Versão atual:** web 1.13.24
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -398,7 +398,7 @@ Linguagem da família, igual ao Proc-Scanner: dark mode, Inter, sidebar à esque
 baixo, poucos pop-ups (só avisos e erros; não há pop-up de sucesso), português de Portugal, textos
 curtos e passos no infinitivo.
 
-- **Sidebar:** título "Proc-Triagem", subtítulo "Para encaminhar encomendas de Presentes Personalizados",
+- **Sidebar:** título "Proc-Triagem", subtítulo "Para saber a que processo pertence cada encomenda" (1.13.24),
   **Escolher pasta…** (`showDirectoryPicker`; ver abaixo) ou arrastar a pasta, chip com o nome da
   pasta e o nº de encomendas, nota de privacidade ("Só são lidos os nomes das pastas; nada é enviado"),
   botão verde e "Versão web 1.0" no rodapé.
@@ -499,6 +499,9 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.13.24** (2026-12-28): o subtítulo da sidebar passa a "Para saber a que processo pertence cada encomenda" (antes "Para encaminhar
+  encomendas de Presentes Personalizados e separar álbuns"), a pedido do utilizador: a app já não trata só de Presentes
+  Personalizados. Só muda o texto.
 - **1.13.23** (2026-12-21): o que faltava dos PRs antigos nhmac/Proc-Triagem#1 (1.10.1-1.10.4) e nhmac/Proc-Triagem#3 (1.11.6),
   que nunca foram juntados ao main e ficaram fechados, a pedido do utilizador: "Capa de Fotos Comunhões (x25)", "Natal › Christmas
   Photo Card Premium - Lacre" e "Posters › Poster A3 - Frente" → OFFSET (regra 36); "Convites › 10x15 (Qtd. Min. 2) - Niclas" e
