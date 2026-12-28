@@ -36,7 +36,7 @@ COPIAR = {
     "icon-512.png": "web/icon-512.png",
 }
 
-DESCRICAO = "Diz a que processo pertence cada encomenda de Presentes Personalizados, pelo nome da pasta de produto."
+DESCRICAO = "Diz a que processo pertence cada encomenda e a que categoria pertence cada álbum."
 
 FONTES_CSS = """<style>
   @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/Inter_18pt-Regular.ttf") format("truetype"); }

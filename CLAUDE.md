@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.13.24
+- **Versão atual:** web 1.13.25
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -499,6 +499,8 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.13.25** (2026-12-28): a descrição mostrada ao instalar a app (`DESCRICAO` do `build_pages.py`) passa a "Diz a que
+  processo pertence cada encomenda e a que categoria pertence cada álbum.", a pedido do utilizador. Só muda o texto.
 - **1.13.24** (2026-12-28): o subtítulo da sidebar passa a "Para saber a que processo pertence cada encomenda" (antes "Para encaminhar
   encomendas de Presentes Personalizados e separar álbuns"), a pedido do utilizador: a app já não trata só de Presentes
   Personalizados. Só muda o texto.
