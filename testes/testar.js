@@ -344,7 +344,26 @@ if (Logica.classificar("(x2) - " + iq, null, "6537480_1525722").processo !== "GI
 for (const [n, e] of [["Ímanes › Ímanes Vintage", "OFFSET"], ["Ímanes › Pack de ímanes", "OMEGA"], ["Christmas Gifts › Imans Fotográficos - 6x8cm", "OFFSET"]]) {
   if (Logica.classificar(n, null, "6537480_1525722").processo !== e) falhar(`${n} numa encomenda 6… devia ser ${e}`);
 }
-console.log("ok  prefixo da encomenda (Íman Quadrado)");
+// Especiais das encomendas Express com a pasta só com o formato (1.13.26): 6… -> OFFSET › CARTÕES
+const soFormato = (pastaEnc, subpastas = []) => {
+  const [p] = Logica.produtosDaEncomenda(pastaEnc, subpastas);
+  const r = Logica.classificar(p.produto, null, pastaEnc);
+  return `${r.processo}${r.sub ? "/" + r.sub : ""}`;
+};
+for (const [pastaEnc, esperado, subpastas] of [
+  ["6540773_1534640 - 20x10 (Horizontal) (Ctd. Min. 6)", "OFFSET/CARTOES"],
+  ["6540923_1535046 - 15x15 (Ctd. Min. 4)", "OFFSET/CARTOES"],
+  ["6540923_1535046 - 15x15 (Ctd. Min. 4)", "OFFSET/CARTOES", ["x3"]],
+  ["6540923_1535046 - 10x15 (Qtd. Min. 2) - URGENTE", "OFFSET/CARTOES"],
+  ["3480186_2064704 - 15x15 (Ctd. Min. 4)", "DESCONHECIDO"],           // só as Express
+  ["6540923_1535046 - 15x15 (Horizontal)", "DESCONHECIDO"],            // sem a quantidade mínima: nunca adivinhar
+  ["6540923_1535046 - Coisa 15x15 (Ctd. Min. 4)", "DESCONHECIDO"],
+  ["6540923_1535046", "DESCONHECIDO", ["Convites › 10x15 (Qtd. Min. 2)"]],
+]) {
+  const deu = soFormato(pastaEnc, subpastas);
+  if (deu !== esperado) falhar(`"${pastaEnc}" devia ser ${esperado} (deu ${deu})`);
+}
+console.log("ok  prefixo da encomenda (Íman Quadrado; Express só com o formato)");
 
 // ---------------------------------------------------------------- produto pelo nome da pasta da encomenda (1.9)
 const pn = Logica.produtoDoNomeDaEncomenda;

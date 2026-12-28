@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.13.25
+- **Versão atual:** web 1.13.26
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -284,7 +284,7 @@ Ornamento e a Bola de Natal são ambos da categoria Natal.
 | 37 | contém `acrilico` ou `acrilica` | OMEGA | Acrílico › 30x45; Quadro em Acrílico › Quadro Acrílico 15 x 20 cm; Molduras Acrílicas 20mm › 15x20; Standup Acrilico - Comunhões › 10x15 |
 | 38 | contém `madeira natural`, `quadro em madeira`, `folio de madeira` ou `wood edge panel` | OMEGA | Madeira Natural › 30x30; Quadro em Madeira › Quadro em Madeira 30 x 45 cm; Fólio de Madeira › 10x15; Wood Edge Panel › 40x60 |
 | 39 | contém `dibond`, `aluminio`, `design clear`, `quadro adesivo`, `shapes ›`, `hexagono` ou da categoria `Círculo ›` | OMEGA | Dibond › Tamanho não Standard; Quadro em Alumínio › Quadro alumínio 30x45; Design Clear 15x20; Quadro Adesivo 20x20; Shapes › 30x30 - Círculo; Círculo › Círculo 50x50; Hexágono › Hexágono 30x30 |
-| 40 | contém `moldura` + 3D, Aconcágua, Andromeda, Apalaches, Collage, Denali, Dome, Ejer, Elbrus, Estate, Fusion, Gauri, Gyala, Hayes, Hood, Kamet, Kangto, Lhotse, Makalu, Manaslu, Meru, Nature, Nunkun, Pokalde, Pumori, Ridge, Rustic, Shake, Temple, Timeless, Whistler, Yangra, ou `moldura para arvore` | OMEGA | Moldura Rustic 15 x 20 cm; Moldura 3D 15 x 15 cm; Moldura Andromeda 10X15; Moldura Dome 10x15; Moldura Nature 20 x 15 cm; Moldura Pokalde 15 x 20 cm; Moldura Yangra 15x20; Moldura Fusion › 20x25; Moldura Kamet 15 x 20 cm; Moldura Whistler 15 x 20 cm; Moldura Hood 13x18; Moldura Pumori 10 x 15 cm; Moldura Ejer com Passepartout 20x20 (1.13.9); Moldura Kangto, Lhotse, Manaslu, Meru, Nunkun, Timeless (1.13.10); Moldura Elbrus 10x15 (1.13.11); Moldura Estate 30 x 45 cm (1.13.18); Moldura Aconcágua 20x25, Moldura Gauri 10 x 15 / 15 x 20 cm (1.13.19); Moldura Collage 50 x 75 cm (1.13.12); Natal › Moldura para Árvore de Natal |
+| 40 | contém `moldura` + 3D, Aconcágua, Andromeda, Apalaches, Collage, Denali, Dome, Ejer, Elbrus, Estate, Fusion, Gauri, Gyala, Hayes, Hood, Kamet, Kangto, Lhotse, Makalu, Manaslu, Meru, Nature, Nunkun, Pokalde, Pumori, Ridge, Rustic, Shake, Shilla, Temple, Timeless, Whistler, Yangra, ou `moldura para arvore` | OMEGA | Moldura Rustic 15 x 20 cm; Moldura 3D 15 x 15 cm; Moldura Andromeda 10X15; Moldura Dome 10x15; Moldura Nature 20 x 15 cm; Moldura Pokalde 15 x 20 cm; Moldura Yangra 15x20; Moldura Fusion › 20x25; Moldura Kamet 15 x 20 cm; Moldura Whistler 15 x 20 cm; Moldura Hood 13x18; Moldura Pumori 10 x 15 cm; Moldura Ejer com Passepartout 20x20 (1.13.9); Moldura Kangto, Lhotse, Manaslu, Meru, Nunkun, Timeless (1.13.10); Moldura Elbrus 10x15 (1.13.11); Moldura Shilla 15 x 10 cm (1.13.26); Moldura Estate 30 x 45 cm (1.13.18); Moldura Aconcágua 20x25, Moldura Gauri 10 x 15 / 15 x 20 cm (1.13.19); Moldura Collage 50 x 75 cm (1.13.12); Natal › Moldura para Árvore de Natal |
 | 41 | contém `christmas wall gallery`, `christmas photo trail`, `christmas semi frame`, `christmas nordic frame` ou `enfeite de natal` | OMEGA | Christmas Decor › Christmas Wall Gallery; Christmas Photo Trail; Christmas Semi Frame 20x15; Christmas Nordic Frame 15x20 (1.13.17); Natal › Enfeite de Natal em forma de Presente |
 | 42 | contém `suporte 15x20` | OMEGA | Suporte 15x20 (pastas «… - Passepartout C») |
 | 43 | contém `cartao de visita` ou `cartoes visita` | OFFSET › CARTÕES | Cartões Visita › Cartões de Visita |
@@ -297,6 +297,7 @@ Ornamento e a Bola de Natal são ambos da categoria Natal.
 | 50 | contém `estrela de natal` (não são os Ornamentos nem os Ímãs de Natal em estrela, que são OMEGA) | OFFSET | Christmas Gifts › Estrela de Natal (1.13.3) |
 | 51 | da categoria `Press Print ›` e contém `30x40` ou `15x20`, `frente e verso` e `tintoretto gesso` (regra estreita: outro Press Print fica Por confirmar) | ESAG | Press Print › 30x40-Imp. Frente e Verso - Tintoretto Gesso (1.13.6); Press Print › 15x20-Imp. Frente e Verso - Tintoretto Gesso (1.13.15) |
 | 52 | da categoria `Standup ›` e contém `calendario standup 20x15` (regra estreita: outro tamanho fica Por confirmar) | ESAG | Standup › Calendário Standup 20x15 (1.13.8) |
+| 53 | é só um formato com a quantidade mínima, sem categoria (o nome inteiro é um tamanho e parênteses, um deles com `Ctd. Min. N` ou `Qtd. Min. N`): depende do prefixo da encomenda | 6… → OFFSET › CARTÕES; outro prefixo → Por confirmar | 6540773_1534640 - 20x10 (Horizontal) (Ctd. Min. 6); 6540923_1535046 - 15x15 (Ctd. Min. 4) (1.13.26) |
 | — | nenhuma regra bate | **Por confirmar** | |
 
 ### Almofadas, mantas e bonecos: regras B1-B9 (regra 9; decididas pelo utilizador a 2026-11-12)
@@ -499,6 +500,12 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.13.26** (2026-12-28): "Moldura Shilla › Moldura Shilla 15 x 10 cm" → OMEGA (regra 40, Shilla), pedida a 2026-12-07 com a Aconcágua e a
+  Gauri e que tinha ficado de fora da 1.13.19. Convites, Trifold e Postais Especiais das encomendas **Express (6…)** em que a pasta só
+  traz o formato (ex.: `6540773_1534640 - 20x10 (Horizontal) (Ctd. Min. 6)`) → OFFSET › CARTÕES (regra 53), decisão do utilizador
+  ("esses são tudo offset cartões"); antes ficavam "Por confirmar". Regra estreita: sem a quantidade mínima, com categoria ou noutro prefixo
+  continua "Por confirmar". O `porPrefixo` aceita agora também `{ processo, sub }`. Não mexe na leitura das etiquetas. Substitui a antiga
+  1.13.4 (patch de 2026-11-24, nunca publicado), que os mandava para ESAG pelo "Tipo de Papel".
 - **1.13.25** (2026-12-28): a descrição mostrada ao instalar a app (`DESCRICAO` do `build_pages.py`) passa a "Diz a que
   processo pertence cada encomenda e a que categoria pertence cada álbum.", a pedido do utilizador. Só muda o texto.
 - **1.13.24** (2026-12-28): o subtítulo da sidebar passa a "Para saber a que processo pertence cada encomenda" (antes "Para encaminhar
@@ -1030,3 +1037,8 @@ confirmado pelo utilizador; as almofadas foram corrigidas na 1.1.
 | Postais › 15x20 (Vertical) (Qtd. Min. 2) - Niclas | OFFSET |
 | (x2) - Convites › 10x15 (Qtd. Min. 2) - Niclas | OFFSET |
 | Convites › 10x15 (Qtd. Min. 2) | DESCONHECIDO |
+| Moldura Shilla › Moldura Shilla 15 x 10 cm | OMEGA |
+| Moldura Shilla #U203a Moldura Shilla 15 x 10 cm | OMEGA |
+| 6540773_1534640 :: 20x10 (Horizontal) (Ctd. Min. 6) | OFFSET |
+| 6540923_1535046 :: 15x15 (Ctd. Min. 4) | OFFSET |
+| 15x15 (Ctd. Min. 4) | DESCONHECIDO |
