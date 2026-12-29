@@ -386,10 +386,15 @@ const Logica = (() => {
   // lembranças"; "aplica-se noutros produtos como k-line, k-mount, dibond, pvc"). Lê-se nas encomendas Express (6…): as folhas
   // Dreambooks e Fotoprix não a trazem. Os produtos da L3 dependem sempre dela: sem impressão lida ficam no OMEGA, com aviso.
   const PAPEL_FOTOGRAFICO = /velvet|pearl|metallic|brilho|lustre/i;
+  // Molduras que são UV mesmo sem a folha o dizer (lista do utilizador, 2026-12-29): ficam no OMEGA. A Moldura Acrílico 20mm e a
+  // Moldura PVC Acrílico são LEMBRANÇAS.
+  const MOLDURA_UV = n => /molduras? (em )?(design|dibond|madeira pvc)/.test(n) || (/acrilic[oa]/.test(n) && /(^|[^\d])5\s*mm/.test(n));
+  // UV mesmo sem a folha o dizer: não precisam do aviso quando a etiqueta foi lida e não traz a impressão
+  const UV_SEM_DIZER = /^shapes ›/;
   const REGRAS_LEMBRANCAS = [
-    // Todas as molduras (decisão do utilizador, 2026-12-29). O Sample Kits › Molduras (amostras) veio na pasta do OMEGA.
-    { id: "L1", quando: "é uma moldura (todos os modelos e tamanhos, incluindo Mont Blanc e Molduras Acrílicas; não o Sample Kits)", exemplos: "Moldura Denali 10X15; Moldura Atlas 13x18; Moldura Fusion › 20x25; Mont Blanc › Moldura Mont Blanc 10X15; Molduras Acrílicas 20mm › 15x20; Natal › Moldura para Árvore de Natal", teste: n => /(^|› )molduras? |mont blanc/.test(n) && !/^sample kits/.test(n) },
-    { id: "L2", quando: "contém «christmas elegance frame» ou é da categoria «Bloco de Madeira ›»", exemplos: "Christmas Frame Collection › Christmas Elegance Frame 15x20; Bloco de Madeira › 10x15", teste: n => /christmas elegance frame|^bloco de madeira ›/.test(n) },
+    // Todas as molduras (decisão do utilizador, 2026-12-29), menos as UV da lista dele. O Sample Kits › Molduras (amostras) veio na pasta do OMEGA.
+    { id: "L1", quando: "é uma moldura (todos os modelos e tamanhos, Mont Blanc incluído), menos as que são UV: Moldura Acrílico 5mm, Moldura Dibond, Moldura Design (Acrílico, PVC, Dibond) e Moldura Madeira PVC", exemplos: "Moldura Denali 10X15; Moldura Atlas 13x18; Moldura Fusion › 20x25; Mont Blanc › Moldura Mont Blanc 10X15; Molduras Acrílicas 20mm › 15x20; Moldura PVC Acrílico; Moldura Quadro Collage; Natal › Moldura para Árvore de Natal", teste: n => /(^|› )molduras? |mont blanc/.test(n) && !/^sample kits/.test(n) && !MOLDURA_UV(n) },
+    { id: "L2", quando: "contém «bloco de madeira», «folio madeira», «tronco», «photo trail», «photo stand», «photo holder», «desk frame», «christmas classic frame», «christmas elegance frame», «standup passpartout», «passpartout c/ suporte» ou «suporte 15x20»", exemplos: "Bloco de Madeira › 10x15; Fólio de Madeira › 10x15; Christmas Products › Christmas Photo Trail; Christmas Decor › Christmas Desk Frame Digital 20x20; Christmas Frame Collection › Christmas Elegance Frame 15x20; Suporte 15x20", teste: n => /bloco (de )?madeira|folio (de )?madeira|(^|[^a-z])tronco|photo (trail|stand|holder)|desk frame|christmas (classic|elegance) frame|standup passe?partout|passe?partout c(om |\/ ?)suporte|suporte 15\s*x\s*20/.test(n) },
     { id: "L3", quando: "é da categoria «Dibond ›», «Acrílico ›», «PVC ›», «K-Line ›», «K-Mount ›», «Madeira Natural ›», «Shapes ›» ou «Desk Shapes ›» (ou outro produto OMEGA de uma encomenda 6… com a impressão na etiqueta)", porImpressao: true, exemplos: "Dibond › 20x30; Acrílico › 40x50; PVC › 60x60; K-Line › Tamanho não Standard; Shapes › 30x30 - Círculo", teste: n => /^(dibond|acrilico|pvc|k-?line|k-?mount|madeira natural|(desk )?shapes) ›/.test(n) },
   ];
 
@@ -418,7 +423,7 @@ const Logica = (() => {
     { quando: "contém «porta chave» ou «porta-chave»", processo: "GIFTS", exemplos: "Metálico, Coração, Quadrado", teste: n => /porta.?chave/.test(n) },
     { quando: "contém «iman quadrado»: depende do prefixo da encomenda", processo: "DESCONHECIDO", exemplos: "Ímanes › Íman Quadrado (10…_… e 3…_… → OFFSET; 65…_… → GIFTS)", teste: n => /iman quadrado/.test(n),
       porPrefixo: { "1": "OFFSET", "3": "OFFSET", "6": "GIFTS" } },
-    { quando: "contém «pack de imanes» (antes da regra dos ímanes, que é OFFSET)", processo: "OMEGA", exemplos: "Ímanes › Pack de ímanes", teste: n => /pack de imanes?/.test(n) },
+    { quando: "contém «pack de imanes» ou «pack imans» (antes da regra dos ímanes, que é OFFSET)", processo: "OMEGA", exemplos: "Ímanes › Pack de ímanes", teste: n => /pack (de )?iman/.test(n) },
     { quando: "contém «iman»", processo: "OFFSET", exemplos: "Íman Quadrado, Ímanes Vintage, Ímanes Redondos, Imans Fotográficos 6x8cm / 5x5cm, Iman Fotográfico Redondo 5,5cm", teste: n => /iman/.test(n) },
     { quando: "contém «ornamento» (em Bétula vai para OFFSET: ver o material na etiqueta)", processo: "OMEGA", exemplos: "Ornamento de Natal: Coração, Floco de Neve, Quadrado", teste: n => /ornamento/.test(n),
       porMaterial: [{ material: "Bétula", processo: "OFFSET", teste: m => /b[eé]tula/i.test(m) }] },
@@ -440,10 +445,10 @@ const Logica = (() => {
     { quando: "contém «capas para fotografia», «capa fotos natalicia», «capa de fotos comunhoes», «pop cover», «pocket cover», «poster a4», «poster a3» ou «photo card premium»", processo: "OFFSET", exemplos: "Capas Para Fotografia › 22x32 (Photo 20x30); Natal › Capa Fotos Natalícia Person. 15x20 (x25); Capa de Fotos Comunhões (x25); Christmas Pop Cover; Pocket Cover Christmas; Posters › Poster A4 - Frente; Posters › Poster A3 - Frente; Natal › Christmas Photo Card Premium - Lacre", teste: n => /capas para fotografia|capa fotos natalicia|capa de fotos comunhoes|pop cover|pocket cover|poster a[34]|photo card premium/.test(n) },
     // Produtos OMEGA registados a 2026-11-17 (lote "#IMPRESSO"): quadros, molduras e decoração de Natal
     { quando: "contém «acrilico» ou «acrilica»", processo: "OMEGA", exemplos: "Acrílico › 30x45; Quadro em Acrílico › Quadro Acrílico 15 x 20 cm; Molduras Acrílicas 20mm › 15x20; Standup Acrilico - Comunhões › 10x15", teste: n => /acrilic[oa]/.test(n) },
-    { quando: "contém «madeira natural», «quadro em madeira», «folio de madeira» ou «wood edge panel»", processo: "OMEGA", exemplos: "Madeira Natural › 30x30; Quadro em Madeira › Quadro em Madeira 30 x 45 cm; Fólio de Madeira › 10x15; Wood Edge Panel › 40x60", teste: n => /madeira natural|quadro em madeira|folio de madeira|wood edge panel/.test(n) },
+    { quando: "contém «madeira natural», «quadro (em) madeira», «folio (de) madeira» ou «wood edge panel»", processo: "OMEGA", exemplos: "Madeira Natural › 30x30; Quadro em Madeira › Quadro em Madeira 30 x 45 cm; Fólio de Madeira › 10x15; Wood Edge Panel › 40x60", teste: n => /madeira natural|quadro (em )?madeira|folio (de )?madeira|wood edge panel/.test(n) },
     { quando: "contém «dibond», «aluminio», «design clear», «quadro adesivo», «shapes ›», «hexagono» ou da categoria «Círculo ›»", processo: "OMEGA", exemplos: "Dibond › Tamanho não Standard; Quadro em Alumínio › Quadro alumínio 30x45; Design Clear 15x20; Quadro Adesivo 20x20; Shapes › 30x30 - Círculo; Círculo › Círculo 50x50; Hexágono › Hexágono 30x30", teste: n => /dibond|aluminio|design clear|quadro adesivo|shapes ›|hexagono|^circulo ›/.test(n) },
     { quando: "contém «moldura» + 3D, Aconcágua, Andromeda, Apalaches, Collage, Denali, Dome, Ejer, Elbrus, Estate, Fusion, Gauri, Gyala, Hayes, Hood, Kamet, Kangto, Lhotse, Makalu, Manaslu, Meru, Nature, Nunkun, Pokalde, Pumori, Ridge, Rustic, Shake, Shilla, Temple, Timeless, Whistler, Yangra, ou «moldura para arvore»", processo: "OMEGA", exemplos: "Moldura 3D 15 x 15 cm; Moldura Aconcágua 20x25; Moldura Andromeda 10X15; Moldura Collage 50 x 75 cm; Moldura Dome 10x15; Moldura Ejer com Passepartout 20x20; Moldura Elbrus 10x15; Moldura Estate 30 x 45 cm; Moldura Fusion › 20x25; Moldura Gauri 10 x 15 cm / 15 x 20 cm; Moldura Gyala 15 X 15 cm; Moldura Hood 13x18; Moldura Kamet 15 x 20 cm; Moldura Kangto 10 x 15 cm; Moldura Lhotse 10 X 15 cm; Moldura Makalu 10 x 15 cm; Moldura Manaslu 10 x 15 cm; Moldura Meru 10 x 15 cm / 13 x 18 cm; Moldura Nature 20 x 15 cm; Moldura Nunkun 10 x 15 cm / 13x18; Moldura Pokalde 15 x 20 cm; Moldura Pumori 10 x 15 cm; Moldura Shilla 15 x 10 cm; Moldura Temple 15 x 10 cm; Moldura Timeless 20 x 30 cm / 30 x 45 cm; Moldura Whistler 15 x 20 cm; Moldura Yangra 15x20; Natal › Moldura para Árvore de Natal", teste: n => /moldura (3d|aconcagua|andromeda|apalaches|collage|denali|dome|ejer|elbrus|estate|fusion|gauri|gyala|hayes|hood|kamet|kangto|lhotse|makalu|manaslu|meru|nature|nunkun|pokalde|pumori|ridge|rustic|shake|shilla|temple|timeless|whistler|yangra|para arvore)/.test(n) },
-    { quando: "contém «christmas wall gallery», «christmas photo trail», «christmas semi frame», «christmas nordic frame» ou «enfeite de natal»", processo: "OMEGA", exemplos: "Christmas Decor › Christmas Wall Gallery; Christmas Photo Trail; Christmas Semi Frame 20x15; Christmas Nordic Frame 15x20; Natal › Enfeite de Natal em forma de Presente", teste: n => /christmas (wall gallery|photo trail|semi frame|nordic frame)|enfeite de natal/.test(n) },
+    { quando: "contém «christmas wall gallery», «photo trail», «semi frame», «christmas nordic frame» ou «enfeite de natal»", processo: "OMEGA", exemplos: "Christmas Decor › Christmas Wall Gallery; Christmas Photo Trail; Christmas Semi Frame 20x15; Christmas Nordic Frame 15x20; Natal › Enfeite de Natal em forma de Presente", teste: n => /christmas (wall gallery|nordic frame)|photo trail|semi frame|enfeite de natal/.test(n) },
     { quando: "contém «suporte 15x20»", processo: "OMEGA", exemplos: "Suporte 15x20 (pastas «… - Passepartout C»)", teste: n => /suporte 15\s*x\s*20/.test(n) },
     { quando: "contém «cartao de visita» ou «cartoes visita»", processo: "OFFSET", sub: "CARTOES", exemplos: "Cartões Visita › Cartões de Visita", teste: n => /cartoes? (de )?visita/.test(n) },
     // Calendários (1.10, lote "CALENDARIOS" de 2026-11-17)
@@ -475,19 +480,22 @@ const Logica = (() => {
       exemplos: "6540773_1534640 - 20x10 (Horizontal) (Ctd. Min. 6); 6540923_1535046 - 15x15 (Ctd. Min. 4) (Convites, Trifold e Postais Especiais)",
       teste: n => /^\d+\s*x\s*\d+(\s*\([^()]*\))+$/.test(n) && /[cq]td\.? min\.? \d+/.test(n),
       porPrefixo: { "6": { processo: "OFFSET", sub: "CARTOES" } } },
-    // Flexíveis (1.13.27, a pedido do utilizador, 2026-12-29). Regra estreita: só o Papel Sintético (qualquer tamanho);
-    // outro produto Flexíveis fica "Por confirmar".
-    { quando: "é da categoria «Flexíveis ›» e contém «papel sintetico»", processo: "OMEGA", exemplos: "Flexíveis › Papel Sintético",
-      teste: n => /^flexiveis ›/.test(n) && /papel sintetico/.test(n) },
+    // Flexíveis (1.13.27: só o Papel Sintético; desde a 1.15 todos, pela lista do utilizador: "Lona / Flexíveis / Blueback")
+    { quando: "é da categoria «Flexíveis ›», tem a palavra «lona» ou contém «blueback»", processo: "OMEGA", exemplos: "Flexíveis › Papel Sintético; Flexíveis › Lona; Blueback",
+      teste: n => /^flexiveis ›|(^|[^a-z])lonas?([^a-z]|$)|blue ?back/.test(n) },
     // Telas (1.14, decisão do utilizador, 2026-12-29: "as telas são um processo próprio", "telas = telas"): todos os tipos,
     // tamanhos e espessuras. "Lienzo" é o nome da tela nas encomendas Express de Espanha.
     { quando: "é da categoria «Telas ›» ou «Telas Sintéticas ›», ou começa por «Tela» ou «Lienzo» e um tamanho", processo: "TELAS",
       exemplos: "Telas › Tela 30x45; Telas › Tela Fine Art 40 x 60 cm; Telas Sintéticas › Tela Fotográfica 20 x 30 cm; Telas › Tela Tamanho não Standard; Lienzo 60x100",
       teste: n => /^telas( sinteticas)? ›/.test(n) || /^(tela|lienzo) (fotografica |fine ?art )?(\d+\s*x\s*\d+|tamanho|tamano)/.test(n) },
-    // Produtos do lote "OMEGA + LEMBRANÇAS" que ainda não tinham regra (1.15). Os dois primeiros são LEMBRANÇAS (regra L2).
-    { quando: "contém «christmas elegance frame», ou é da categoria «Bloco de Madeira ›», ou da categoria «Sample Kits ›» e contém «molduras»", processo: "OMEGA",
-      exemplos: "Christmas Frame Collection › Christmas Elegance Frame 15x20; Bloco de Madeira › 10x15; Sample Kits › Molduras",
-      teste: n => /christmas elegance frame|^bloco de madeira ›|^sample kits ›.*molduras/.test(n) },
+    // Produtos das duas listas do utilizador (UV e LEMBRANÇAS, 2026-12-29) e do lote "OMEGA + LEMBRANÇAS" que ainda não tinham
+    // regra (1.15). A L2 diz quais são LEMBRANÇAS.
+    { quando: "contém «holy photo desk», «pack 4 velas», «vela com copo», «standup clear», «full standup» ou «quadro collage», ou é «Sample Kits › Molduras»", processo: "OMEGA",
+      exemplos: "Holy Photo Desk; Pack 4 Velas; Vela com Copo; Standup Clear; Full Standup; Quadro Collage; Sample Kits › Molduras",
+      teste: n => /holy photo desk|pack (de )?4 velas|vela com copo|standup clear|full standup|quadro collage|^sample kits ›.*molduras/.test(n) },
+    { quando: "contém «bloco de madeira», «tronco», «photo stand», «photo holder», «desk frame», «christmas classic frame», «christmas elegance frame», «standup passpartout» ou «passpartout c/ suporte»", processo: "OMEGA",
+      exemplos: "Bloco de Madeira › 10x15; Tronco; Photo Stand; Photo Holder; Desk Frame; Christmas Classic Frame; Christmas Frame Collection › Christmas Elegance Frame 15x20; Standup Passpartout; Passpartout C/ Suporte (todos LEMBRANÇAS, regra L2)",
+      teste: n => /bloco (de )?madeira|(^|[^a-z])tronco|photo (stand|holder)|desk frame|christmas (classic|elegance) frame|standup passe?partout|passe?partout c(om |\/ ?)suporte/.test(n) },
   ];
 
   // Nomes vindos de um ZIP trazem os caracteres escapados: "#U203a" -> "›"
@@ -537,6 +545,7 @@ const Logica = (() => {
     if (impressao && PAPEL_FOTOGRAFICO.test(impressao)) return { ...r, sub: "LEMBRANCAS", regra: `Regra L3: papel fotográfico (${impressao}) → ${lembrancas}` };
     if (porNome) return { ...r, sub: "LEMBRANCAS", regra: `Regra ${l.id}: ${l.quando} → ${lembrancas}` };
     if (impressao) return { ...r, verificar: true, regra: `Regra L3: impressão «${impressao}» sem regra (${lista}). Confirmar manualmente.` };
+    if (l && etiqueta && UV_SEM_DIZER.test(n)) return { ...r, regra: "Regra L3: Shapes sem impressão na etiqueta: é UV → OMEGA" };
     return l ? { ...r, verificar: true, regra: `Regra L3: depende da impressão na etiqueta (${lista}).` } : r;
   }
   function classificarProcesso(nomePasta, etiqueta, pastaEnc) {
