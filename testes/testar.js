@@ -243,6 +243,43 @@ if (Logica.ordemEtiquetas([{ ficheiro: "6534871_1519619_complete.pdf" }, { fiche
 if (Logica.produtosDaEncomenda("6534871_1519619", [], [], [{ ficheiro: "6534871_1519619_complete.pdf", qtd: 1 }]).length) falhar("complete.pdf deu um produto");
 console.log("ok  calendários (acabamento → OFFSET › CALENDÁRIOS / ESAG; madeira → OMEGA; complete.pdf ignorado)");
 
+// ---------------------------------------------------------------- OMEGA › LEMBRANÇAS (1.15)
+// Lote "OMEGA + LEMBRANÇAS" (2026-12-29), já separado pelo utilizador. Todas as molduras são LEMBRANÇAS; Dibond, Acrílico e
+// Shapes dependem da impressão na etiqueta: papel fotográfico -> LEMBRANÇAS, Impressão UV -> OMEGA.
+const lem = (nome, impressao) => { const r = Logica.classificar(nome, impressao === undefined ? null : { impressao });
+  return `${r.processo}${r.sub ? "/" + r.sub : ""}${r.verificar ? " verificar" : ""}`; };
+const L = "OMEGA/LEMBRANCAS";
+for (const [nome, impressao, esperado] of [
+  ...["Moldura Denali › Moldura Denali 10X15", "Moldura Dome › Moldura Dome 15X20", "Moldura Ridge › Moldura Ridge 13 x 18 cm",
+    "Moldura Haramukh › Moldura Haramukh 15 x 20 cm", "Moldura Collage › Moldura Collage 50 x 75 cm", "Mont Blanc › Moldura Mont Blanc 10X15",
+    "(x2) - Moldura Atlas › Moldura Atlas 13x18", "Moldura Essence #U203a Moldura Essence 20 x 30 cm", "Moldura 3D › Moldura 3D 15 x 15 cm",
+    "Moldura Fusion › 20x25", "Moldura Shilla › Moldura Shilla 15 x 10 cm", "Molduras Acrílicas 20mm › 15x20", "Natal › Moldura para Árvore de Natal",
+    "Christmas Frame Collection › Christmas Elegance Frame 15x20", "Bloco de Madeira › 10x15"].map(n => [n, undefined, L]),
+  ...["Quadro em Madeira › Quadro em Madeira 30x45", "Quadro PVC › Quadro Pvc 20x30", "Quadro em Alumínio › Quadro alumínio 30x45",
+    "Quadro em Acrílico › Quadro Acrílico 15 x 20 cm", "Quadro Adesivo › Quadro Adesivo 20x20 (1 Unid)", "Hexágono › Hexágono 30x30",
+    "Círculo › Círculo 50x50", "Christmas Products › Christmas Semi Frame 20x15", "Christmas Gifts › Ornamento de Natal - Bola",
+    "Desk Shapes › Estrela", "Sample Kits › Molduras", "PVC › 60x60", "Madeira Natural › 50x75"].map(n => [n, undefined, "OMEGA"]),
+  ["Dibond › 20x30", "Fujifilm DP II Velvet", L], ["Dibond › 40x60", "Pearl Metallic", L], ["Dibond › 50x75", "Fujifilm DP II Brilho", L],
+  ["Dibond › 50x75", "Impressão UV", "OMEGA"], ["Dibond › Tamanho não Standard", "Impressão UV", "OMEGA"],
+  ["Acrílico › 40x50", "Pearl Metallic", L], ["Acrílico › 20x20", "Impressão UV", "OMEGA"],
+  ["Shapes › 30x30 - Círculo", "Pearl Metallic", L], ["Shapes › 30x30 - Círculo", "Impressão UV", "OMEGA"],
+  // Sem impressão lida, ou com outra: continua OMEGA, mas com aviso (nunca adivinhar)
+  ["Dibond › 20x30", undefined, "OMEGA verificar"], ["Shapes › 30x30 - Círculo", "Outra coisa", "OMEGA verificar"],
+  // A impressão não muda os outros produtos, e uma moldura de outro processo ou sem regra não muda
+  ["Quadro PVC › Quadro Pvc 20x30", "Pearl Metallic", "OMEGA"], ["Molduras › Moldura Vintage", undefined, "GIFTS"],
+  ["Moldura Cubo › Cubo com Fotos 10x10", undefined, "OFFSET"], ["Moldura Nova › Moldura Nova 10x15", undefined, "DESCONHECIDO"],
+  ["Telas › Tela 30x45", "Pearl Metallic", "TELAS"], ["Sample Kits › Papéis", undefined, "DESCONHECIDO"],
+]) if (lem(nome, impressao) !== esperado) falhar(`"${nome}" em ${impressao} devia ser ${esperado} (deu ${lem(nome, impressao)})`);
+const etqDibond = imp => ["Item   Produtos   Acabamentos   Qtd ", "3000000   Produto - Dibond - 20x30 ", "Tipo de Moldura: ", "Conteúdo/Impressão: ",
+  "Opção de Fixação: ", "Correção de cor: ", "Fusion Preto", imp, "Suporte Metálico", "Não", "1 "].join("\n");
+for (const imp of ["Fujifilm DP II Velvet", "Impressão UV"])
+  if (Logica.impressaoDaEtiqueta(etqDibond(imp)) !== imp) falhar(`impressaoDaEtiqueta deu ${Logica.impressaoDaEtiqueta(etqDibond(imp))}`);
+if (Logica.impressaoDaEtiqueta("Tipo de Material:\nTipo de Impressão:\nAcrílico\nPearl Metallic") !== "Pearl Metallic") falhar("impressaoDaEtiqueta (Shapes)");
+if (Logica.impressaoDaEtiqueta(etqMat("Pvc")) !== null) falhar("impressaoDaEtiqueta inventou uma impressão");
+if (Logica.campoDaEtiqueta("Dibond › 20x30") !== "impressao" || Logica.campoDaEtiqueta("Moldura Atlas › Moldura Atlas 13x18") !== null
+  || Logica.campoDaEtiqueta("Quadro PVC › Quadro Pvc 20x30") !== null || Logica.campoDaEtiqueta("Telas › Tela 30x45") !== null) falhar("campoDaEtiqueta (impressão)");
+console.log("ok  OMEGA › LEMBRANÇAS (molduras; Dibond, Acrílico e Shapes pela impressão)");
+
 // ---------------------------------------------------------------- Convites / Trifold / Postais Especiais (1.13.16)
 // Decisão do utilizador (2026-12-05): são OFFSET › CARTÕES como o resto do Card Shop, mesmo em Gesso (entre a 1.12 e a
 // 1.13.15 iam para ESAG pelo "Tipo de Papel"). Já não dependem da etiqueta. O papelDaEtiqueta continua a ler o campo.

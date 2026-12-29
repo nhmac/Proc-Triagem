@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.14
+- **Versão atual:** web 1.15
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -216,8 +216,8 @@ Os dados de cada processo vêm da documentação do departamento (Notion).
 
 O processo BOXS AMADOR substituiu o URGENTES na 1.2 (a pedido do utilizador), com os mesmos dois
 produtos; na 1.4.2 juntou-se o Square 21x21 e na 1.4.3 a Box para Álbum 21x21 cm. A picagem e o destino do BOXS AMADOR ainda não foram dados pelo utilizador: mostrar "Ver documentação do
-processo" até ele os dar. Não inventar. Também está por saber que produtos OMEGA vão para `_#OMEGA` e
-quais para `_#BISCATES`, por isso mostram-se os dois.
+processo" até ele os dar. Não inventar. Os produtos OMEGA que vão para `_#BISCATES` são os do subprocesso LEMBRANÇAS (1.15; a pasta
+que o utilizador chama "biscates"); os outros vão para `_#OMEGA`.
 
 ### Subprocessos (desde a 1.2)
 
@@ -232,6 +232,21 @@ O resumo mostra a contagem do subprocesso por baixo do processo, e a pesquisa de
 | `CARTOES` | CARTÕES | OFFSET | Cartões de Visita; Card Shop (convites, postais, trifold…); Christmas Cards; Postal True White Matte; Cartões › Cartão 10 x 15 cm (1.9); Comunhões › Photo Card Comunhões 10x15 (1.13.20); Vouchers Marketing › Voucher Marketing (regra 47, 1.13.22); Convites e Postais Niclas (regra 35, 1.13.23) — Cartões Visita › Cartões de Visita (regras 35 e 43); Convites, Trifold e Postais Especiais, mesmo em Gesso (regra 35, 1.13.16) |
 
 | `CALENDARIOS` | CALENDÁRIOS | OFFSET | Calendários Poster, Parede, Mesa e Bolso em True White ou Sirio Ice White; Christmas Calendar Holder (e a Recarga) (1.10); Christmas Calendar - 15x20 (1.10.1) — regras 45 e 46 |
+| `LEMBRANCAS` | LEMBRANÇAS | OMEGA | Todas as molduras; Christmas Elegance Frame; Bloco de Madeira; Dibond, Acrílico e Shapes em papel fotográfico (1.15) — regras L1-L3 |
+
+**OMEGA › LEMBRANÇAS (1.15, a pedido do utilizador, 2026-12-29).** Um produto que a tabela das regras manda para o OMEGA passa
+depois pelas `REGRAS_LEMBRANCAS`, por ordem; se nenhuma bater fica no OMEGA, em "Outros produtos OMEGA":
+
+| # | Bate quando… | Vai para |
+|---|---|---|
+| L1 | é uma moldura: todos os modelos e tamanhos, Mont Blanc, Molduras Acrílicas e Moldura para Árvore de Natal incluídos ("Sim, todas as molduras", decisão do utilizador); não o `Sample Kits › Molduras` | LEMBRANÇAS |
+| L2 | contém `christmas elegance frame` ou é da categoria `Bloco de Madeira ›` | LEMBRANÇAS |
+| L3 | é da categoria `Dibond ›`, `Acrílico ›` ou `Shapes ›`: depende da impressão na etiqueta ("Conteúdo/Impressão:" ou "Tipo de Impressão:") | papel fotográfico (Velvet, Pearl Metallic, Brilho, Lustre) → LEMBRANÇAS; Impressão UV → OMEGA; outra, ou sem etiqueta → OMEGA com aviso para verificar |
+
+- A L3 existe porque o mesmo produto (ex.: Dibond 50x75) apareceu nas duas pastas do lote; só a impressão os distingue.
+- PVC e Madeira Natural só apareceram em Impressão UV: ficam no OMEGA, sem ler a etiqueta.
+- Uma moldura nova sem regra continua "Por confirmar": a L1 só vê o que já é OMEGA.
+- Conferido com o lote "OMEGA + LEMBRANÇAS" (190 folhas separadas pelo utilizador): 54 LEMBRANÇAS + 136 OMEGA, todas certas.
 
 Para acrescentar um: uma entrada em `SUBPROCESSOS` e `sub: "<CHAVE>"` na(s) regra(s). Só com indicação
 do utilizador ("para já só tenho este", 2026-11-12).
@@ -301,6 +316,7 @@ Ornamento e a Bola de Natal são ambos da categoria Natal.
 | 53 | é só um formato com a quantidade mínima, sem categoria (o nome inteiro é um tamanho e parênteses, um deles com `Ctd. Min. N` ou `Qtd. Min. N`): depende do prefixo da encomenda | 6… → OFFSET › CARTÕES; outro prefixo → Por confirmar | 6540773_1534640 - 20x10 (Horizontal) (Ctd. Min. 6); 6540923_1535046 - 15x15 (Ctd. Min. 4) (1.13.26) |
 | 54 | da categoria `Flexíveis ›` e contém `papel sintetico` (regra estreita: outro produto Flexíveis fica Por confirmar) | OMEGA | Flexíveis › Papel Sintético (1.13.27) |
 | 55 | é da categoria `Telas ›` ou `Telas Sintéticas ›`, ou começa por `Tela` ou `Lienzo` e um tamanho | TELAS | Telas › Tela 30x45; Telas › Tela Fine Art 40 x 60 cm; Telas Sintéticas › Tela Fotográfica 20 x 30 cm; Telas › Tela Tamanho não Standard; Lienzo 60x100 (1.14) |
+| 56 | contém `christmas elegance frame`, ou é da categoria `Bloco de Madeira ›`, ou da categoria `Sample Kits ›` e contém `molduras` | OMEGA (os dois primeiros: LEMBRANÇAS) | Christmas Frame Collection › Christmas Elegance Frame 15x20; Bloco de Madeira › 10x15; Sample Kits › Molduras (1.15) |
 | — | nenhuma regra bate | **Por confirmar** | |
 
 ### Almofadas, mantas e bonecos: regras B1-B9 (regra 9; decididas pelo utilizador a 2026-11-12)
@@ -503,6 +519,10 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.15** (2026-12-29): subprocesso **OMEGA › LEMBRANÇAS**, a pedido do utilizador (regras L1-L3, ver "Subprocessos"): todas as
+  molduras, o Christmas Elegance Frame, o Bloco de Madeira e, pela impressão lida na etiqueta (`impressaoDaEtiqueta`), Dibond,
+  Acrílico e Shapes em papel fotográfico. Regra 56: Christmas Elegance Frame, Bloco de Madeira e Sample Kits › Molduras → OMEGA
+  (antes "Por confirmar"). Aviso novo quando falta a impressão. Os números das outras regras não mudam.
 - **1.14** (2026-12-29): **telas** → processo novo **TELAS** (regra 55), a pedido do utilizador; antes ficavam "Por confirmar". Um só
   processo para todos os tipos (Sintética, Fineart HD/UHD, Fine Art, Fotográfica), tamanhos e espessuras, sem subprocessos nem avisos
   (decisão do utilizador: "telas = telas"). Não depende do tipo de tela na etiqueta e não mexe na leitura das etiquetas. Conferida com 75 telas reais.
@@ -1064,3 +1084,10 @@ confirmado pelo utilizador; as almofadas foram corrigidas na 1.1.
 | Lienzo 60x100 | TELAS |
 | Lienzo Tamaño no Estándar | TELAS |
 | Telas de Proteção › Rolo | DESCONHECIDO |
+| Christmas Frame Collection › Christmas Elegance Frame 15x20 | OMEGA |
+| Bloco de Madeira › 10x15 | OMEGA |
+| Sample Kits › Molduras | OMEGA |
+| Molduras Acrílicas 20mm › 20x25 | OMEGA |
+| Dibond › 50x75 | OMEGA |
+| Shapes › 30x30 - Hexágono | OMEGA |
+| Desk Shapes › Estrela | OMEGA |
