@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.15.1
+- **Versão atual:** web 1.15.2
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -231,7 +231,7 @@ O resumo mostra a contagem do subprocesso por baixo do processo, e a pesquisa de
 |---|---|---|---|
 | `CARTOES` | CARTÕES | OFFSET | Cartões de Visita; Card Shop (convites, postais, trifold…); Christmas Cards; Postal True White Matte; Cartões › Cartão 10 x 15 cm (1.9); Comunhões › Photo Card Comunhões 10x15 (1.13.20); Vouchers Marketing › Voucher Marketing (regra 47, 1.13.22); Convites e Postais Niclas (regra 35, 1.13.23) — Cartões Visita › Cartões de Visita (regras 35 e 43); Convites, Trifold e Postais Especiais, mesmo em Gesso (regra 35, 1.13.16) |
 
-| `CALENDARIOS` | CALENDÁRIOS | OFFSET | Calendários Poster, Parede, Mesa e Bolso em True White ou Sirio Ice White; a Recarga do Christmas Calendar Holder (1.10); Christmas Calendar - 15x20 (1.10.1) — regras 45 e 46 |
+| `CALENDARIOS` | CALENDÁRIOS | OFFSET | Calendários Poster, Parede, Mesa e Bolso em True White ou Sirio Ice White; Christmas Calendar - 15x20 (1.10.1) — regras 45 e 46 |
 | `LEMBRANCAS` | LEMBRANÇAS | OMEGA | Molduras (menos as UV), Bloco de Madeira, Fólio de Madeira, Tronco, Photo Trail / Stand / Holder, Desk Frame, Calendar Holder (1.15.1)… e qualquer produto OMEGA em papel fotográfico (1.15) — regras L1-L3 |
 
 **OMEGA › LEMBRANÇAS (1.15, a pedido do utilizador, 2026-12-29).** Um produto que a tabela das regras manda para o OMEGA passa
@@ -256,7 +256,7 @@ depois pelas `REGRAS_LEMBRANCAS`, por ordem; se nenhuma bater fica no OMEGA, em 
 - **Pares parecidos:** Moldura Quadro Collage (LEMBRANÇAS) / Quadro Collage (UV); Moldura Acrílico 20mm / 5mm (UV); Standup
   Passpartout / Standup Clear e Full Standup (UV); Moldura PVC Acrílico / Moldura Design PVC e Acrílico (UV).
 - **Decidido pelo utilizador (2026-12-29, 1.15.1):** o Calendar Holder e o Christmas Calendar Holder são "a mesma coisa mas um é natalício":
-  LEMBRANÇAS os dois (o Christmas era OFFSET › CALENDÁRIOS). A **Recarga** não foi falada: continua OFFSET › CALENDÁRIOS (regra 45). Os
+  LEMBRANÇAS os dois, e a **Recarga** também ("sim", 1.15.2); antes eram OFFSET › CALENDÁRIOS. Os
   **ímanes** ficam como estão ("Está certo"): Pack de ímanes e Ímãs de Natal → OMEGA, os outros pelas regras 21 e 23.
 - **"Aguarda por: Imp. UV" não é o tipo de impressão:** quer dizer que a encomenda tem outro produto associado (utilizador, 2026-12-29).
   Não usar essa linha para decidir. O Christmas Elegance Frame, que a traz, é mesmo LEMBRANÇAS.
@@ -329,7 +329,7 @@ Ornamento e a Bola de Natal são ambos da categoria Natal.
 | 42 | contém `suporte 15x20` | OMEGA | Suporte 15x20 (pastas «… - Passepartout C») |
 | 43 | contém `cartao de visita` ou `cartoes visita` | OFFSET › CARTÕES | Cartões Visita › Cartões de Visita |
 | 44 | contém `calendario de madeira` | OMEGA | Madeira › Calendário de Madeira 30x30, 30x45 |
-| 45 | contém `calendar holder` e `recarga`, ou `christmas calendar - 15x20` | OFFSET › CALENDÁRIOS | Christmas Calendars › Christmas Calendar Holder - 10x15 - Recarga; Christmas Calendars › Christmas Calendar - 15x20 (1.10.1) |
+| 45 | contém `christmas calendar - 15x20` | OFFSET › CALENDÁRIOS | Christmas Calendars › Christmas Calendar - 15x20 (1.10.1) |
 | 46 | contém `calendario` + poster, parede, mesa ou bolso: depende do acabamento na etiqueta (o Card Shop nunca chega aqui: fica nos CARTÕES, regra 35) | True White, Sirio Ice White → OFFSET › CALENDÁRIOS; Gesso, Tintoretto Gesso → ESAG; outro acabamento ou sem etiqueta → Por confirmar | Poster › Calendário Poster 30x42; Parede › Calendário Parede 30x42, 21x29; Mesa › Calendário Mesa 10x15, 14x14, 21x10; Bolso › Calendário Bolso 5,5x8,5 |
 | 47 | contém `voucher` | OFFSET › CARTÕES (desde a 1.13.22; antes OFFSET) | Vouchers Marketing › Voucher Marketing |
 | 48 | contém `modern wall frame` ou `frame digital`, ou da categoria `Christmas Products ›`, `K-Line ›` ou `K-Mount ›` (1.15) | OMEGA | Comunhões › Modern Wall Frame Comunhões 40x40; Christmas Decor › Christmas Desk Frame Digital 20x20; Christmas Decor › Christmas Frame Digital 30x40 - Double; Christmas Products › Casa, Presente; K-Line › Tamanho não Standard |
@@ -544,8 +544,10 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.15.2** (2026-12-29): a Recarga do Christmas Calendar Holder → OMEGA › LEMBRANÇAS (regras 57 e L2), a pedido do utilizador; antes OFFSET ›
+  CALENDÁRIOS. A regra 45 fica só com o Christmas Calendar - 15x20. Não mexe na leitura das etiquetas.
 - **1.15.1** (2026-12-29): Calendar Holder e Christmas Calendar Holder → OMEGA › LEMBRANÇAS (regras 57 e L2), a pedido do utilizador; antes
-  OFFSET › CALENDÁRIOS. A Recarga não muda. Não mexe na leitura das etiquetas.
+  OFFSET › CALENDÁRIOS. A Recarga só mudou na 1.15.2. Não mexe na leitura das etiquetas.
 - **1.15** (2026-12-29): subprocesso **OMEGA › LEMBRANÇAS**, a pedido do utilizador (regras L1-L3 e as duas listas dele, ver
   "Subprocessos"): Impressão UV = OMEGA, papel fotográfico = LEMBRANÇAS, lido da etiqueta (`impressaoDaEtiqueta`) nas encomendas 6…; sem a
   impressão na folha, decide o nome. Produtos novos no OMEGA (antes "Por confirmar"): K-Mount (regra 48), Lona, Blueback e os outros
@@ -1022,7 +1024,7 @@ confirmado pelo utilizador; as almofadas foram corrigidas na 1.1.
 | Madeira › Calendário de Madeira 30x30 | OMEGA |
 | Madeira › Calendário de Madeira 30x45 | OMEGA |
 | Christmas Calendars › Christmas Calendar Holder - 10x15 | OMEGA |
-| Christmas Calendars › Christmas Calendar Holder - 10x15 - Recarga | OFFSET |
+| Christmas Calendars › Christmas Calendar Holder - 10x15 - Recarga | OMEGA |
 | Christmas Calendars › Christmas Calendar - 15x20 | OFFSET |
 | Vouchers Marketing › Voucher Marketing | OFFSET |
 | Vintage Print › Square-10x10 (24 Fotos+Caixa) - True White | OFFSET |
