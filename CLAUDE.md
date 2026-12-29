@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.15
+- **Versão atual:** web 1.15.1
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -231,8 +231,8 @@ O resumo mostra a contagem do subprocesso por baixo do processo, e a pesquisa de
 |---|---|---|---|
 | `CARTOES` | CARTÕES | OFFSET | Cartões de Visita; Card Shop (convites, postais, trifold…); Christmas Cards; Postal True White Matte; Cartões › Cartão 10 x 15 cm (1.9); Comunhões › Photo Card Comunhões 10x15 (1.13.20); Vouchers Marketing › Voucher Marketing (regra 47, 1.13.22); Convites e Postais Niclas (regra 35, 1.13.23) — Cartões Visita › Cartões de Visita (regras 35 e 43); Convites, Trifold e Postais Especiais, mesmo em Gesso (regra 35, 1.13.16) |
 
-| `CALENDARIOS` | CALENDÁRIOS | OFFSET | Calendários Poster, Parede, Mesa e Bolso em True White ou Sirio Ice White; Christmas Calendar Holder (e a Recarga) (1.10); Christmas Calendar - 15x20 (1.10.1) — regras 45 e 46 |
-| `LEMBRANCAS` | LEMBRANÇAS | OMEGA | Molduras (menos as UV), Bloco de Madeira, Fólio de Madeira, Tronco, Photo Trail / Stand / Holder, Desk Frame… e qualquer produto OMEGA em papel fotográfico (1.15) — regras L1-L3 |
+| `CALENDARIOS` | CALENDÁRIOS | OFFSET | Calendários Poster, Parede, Mesa e Bolso em True White ou Sirio Ice White; a Recarga do Christmas Calendar Holder (1.10); Christmas Calendar - 15x20 (1.10.1) — regras 45 e 46 |
+| `LEMBRANCAS` | LEMBRANÇAS | OMEGA | Molduras (menos as UV), Bloco de Madeira, Fólio de Madeira, Tronco, Photo Trail / Stand / Holder, Desk Frame, Calendar Holder (1.15.1)… e qualquer produto OMEGA em papel fotográfico (1.15) — regras L1-L3 |
 
 **OMEGA › LEMBRANÇAS (1.15, a pedido do utilizador, 2026-12-29).** Um produto que a tabela das regras manda para o OMEGA passa
 depois pelas `REGRAS_LEMBRANCAS`, por ordem; se nenhuma bater fica no OMEGA, em "Outros produtos OMEGA":
@@ -240,7 +240,7 @@ depois pelas `REGRAS_LEMBRANCAS`, por ordem; se nenhuma bater fica no OMEGA, em 
 | # | Bate quando… | Vai para |
 |---|---|---|
 | L1 | é uma moldura: todos os modelos e tamanhos, Mont Blanc incluído ("Sim, todas as molduras", decisão do utilizador), **menos as UV da lista dele**: Moldura Acrílico 5mm, Moldura Dibond, Moldura Design (Acrílico, PVC, Dibond) e Moldura Madeira PVC. Não apanha o `Sample Kits › Molduras` | LEMBRANÇAS |
-| L2 | contém `bloco de madeira`, `folio madeira`, `tronco`, `photo trail`, `photo stand`, `photo holder`, `desk frame`, `christmas classic frame`, `christmas elegance frame`, `standup passpartout`, `passpartout c/ suporte` ou `suporte 15x20` | LEMBRANÇAS |
+| L2 | contém `bloco de madeira`, `folio madeira`, `tronco`, `photo trail`, `photo stand`, `photo holder`, `desk frame`, `christmas classic frame`, `christmas elegance frame`, `standup passpartout`, `passpartout c/ suporte`, `suporte 15x20` ou `calendar holder` (1.15.1) | LEMBRANÇAS |
 | L3 | é da categoria `Dibond ›`, `Acrílico ›`, `PVC ›`, `K-Line ›`, `K-Mount ›`, `Madeira Natural ›`, `Shapes ›` ou `Desk Shapes ›`, ou é outro produto OMEGA de uma encomenda 6…: decide a impressão na etiqueta ("Conteúdo/Impressão:" ou "Tipo de Impressão:") | papel fotográfico (Velvet, Pearl Metallic, Brilho, Lustre, Seda) → LEMBRANÇAS; Impressão UV → OMEGA; outra impressão, ou uma destas categorias sem impressão lida → OMEGA com aviso para verificar |
 
 - Regra do utilizador (2026-12-29): "impressão uv = omega, papel fotografico = lembranças"; "aplica-se noutros produtos como
@@ -255,8 +255,11 @@ depois pelas `REGRAS_LEMBRANCAS`, por ordem; se nenhuma bater fica no OMEGA, em 
   Photo Holder, Desk Frame, Bloco de Madeira, K-Line / K-Mount (com papel fotográfico), Passpartout C/ Suporte, Fólio Madeira.
 - **Pares parecidos:** Moldura Quadro Collage (LEMBRANÇAS) / Quadro Collage (UV); Moldura Acrílico 20mm / 5mm (UV); Standup
   Passpartout / Standup Clear e Full Standup (UV); Moldura PVC Acrílico / Moldura Design PVC e Acrílico (UV).
-- **Por decidir pelo utilizador:** os Ímans da lista UV (os ímanes que não são Pack continuam OFFSET ou GIFTS, regras 21 e 23) e o Calendar
-  Holder da lista das LEMBRANÇAS (o Christmas Calendar Holder continua OFFSET › CALENDÁRIOS, regra 45).
+- **Decidido pelo utilizador (2026-12-29, 1.15.1):** o Calendar Holder e o Christmas Calendar Holder são "a mesma coisa mas um é natalício":
+  LEMBRANÇAS os dois (o Christmas era OFFSET › CALENDÁRIOS). A **Recarga** não foi falada: continua OFFSET › CALENDÁRIOS (regra 45). Os
+  **ímanes** ficam como estão ("Está certo"): Pack de ímanes e Ímãs de Natal → OMEGA, os outros pelas regras 21 e 23.
+- **"Aguarda por: Imp. UV" não é o tipo de impressão:** quer dizer que a encomenda tem outro produto associado (utilizador, 2026-12-29).
+  Não usar essa linha para decidir. O Christmas Elegance Frame, que a traz, é mesmo LEMBRANÇAS.
 - A impressão escrita na folha decide primeiro, também contra a lista (no lote havia uma Shapes em Pearl Metallic: LEMBRANÇAS).
 - A impressão só vem nas folhas Express (6…): nas Dreambooks e Fotoprix não se abre a etiqueta por isto. Nas Express também não se
   abre quando a L1 ou a L2 já decidem pelo nome (menos leituras na rede).
@@ -267,7 +270,7 @@ depois pelas `REGRAS_LEMBRANCAS`, por ordem; se nenhuma bater fica no OMEGA, em 
 - Conferido com o lote "OMEGA + LEMBRANÇAS" (190 folhas separadas pelo utilizador): 54 LEMBRANÇAS + 136 OMEGA, todas certas.
 - Segundo lote, "MAIS LEMBRANCAS" (151 folhas, 2026-12-29, só LEMBRANÇAS): 149 certas, incluindo a Moldura para Árvore de Natal (14) e
   o Christmas Desk Frame Digital. As outras duas, um Quadro PVC 60x90 e um Quadro Adesivo 20x20, contrariam a lista UV e o primeiro
-  lote (18 e 9 no OMEGA): ficam no OMEGA; perguntado ao utilizador.
+  lote (18 e 9 no OMEGA): ficam no OMEGA, confirmado pelo utilizador ("sim são omega").
 
 Para acrescentar um: uma entrada em `SUBPROCESSOS` e `sub: "<CHAVE>"` na(s) regra(s). Só com indicação
 do utilizador ("para já só tenho este", 2026-11-12).
@@ -326,7 +329,7 @@ Ornamento e a Bola de Natal são ambos da categoria Natal.
 | 42 | contém `suporte 15x20` | OMEGA | Suporte 15x20 (pastas «… - Passepartout C») |
 | 43 | contém `cartao de visita` ou `cartoes visita` | OFFSET › CARTÕES | Cartões Visita › Cartões de Visita |
 | 44 | contém `calendario de madeira` | OMEGA | Madeira › Calendário de Madeira 30x30, 30x45 |
-| 45 | contém `calendar holder` ou `christmas calendar - 15x20` | OFFSET › CALENDÁRIOS | Christmas Calendars › Christmas Calendar Holder - 10x15 (Madeira Clara, Nogal; também a Recarga); Christmas Calendars › Christmas Calendar - 15x20 (1.10.1) |
+| 45 | contém `calendar holder` e `recarga`, ou `christmas calendar - 15x20` | OFFSET › CALENDÁRIOS | Christmas Calendars › Christmas Calendar Holder - 10x15 - Recarga; Christmas Calendars › Christmas Calendar - 15x20 (1.10.1) |
 | 46 | contém `calendario` + poster, parede, mesa ou bolso: depende do acabamento na etiqueta (o Card Shop nunca chega aqui: fica nos CARTÕES, regra 35) | True White, Sirio Ice White → OFFSET › CALENDÁRIOS; Gesso, Tintoretto Gesso → ESAG; outro acabamento ou sem etiqueta → Por confirmar | Poster › Calendário Poster 30x42; Parede › Calendário Parede 30x42, 21x29; Mesa › Calendário Mesa 10x15, 14x14, 21x10; Bolso › Calendário Bolso 5,5x8,5 |
 | 47 | contém `voucher` | OFFSET › CARTÕES (desde a 1.13.22; antes OFFSET) | Vouchers Marketing › Voucher Marketing |
 | 48 | contém `modern wall frame` ou `frame digital`, ou da categoria `Christmas Products ›`, `K-Line ›` ou `K-Mount ›` (1.15) | OMEGA | Comunhões › Modern Wall Frame Comunhões 40x40; Christmas Decor › Christmas Desk Frame Digital 20x20; Christmas Decor › Christmas Frame Digital 30x40 - Double; Christmas Products › Casa, Presente; K-Line › Tamanho não Standard |
@@ -338,7 +341,7 @@ Ornamento e a Bola de Natal são ambos da categoria Natal.
 | 54 | da categoria `Flexíveis ›` (desde a 1.15 todos; antes só o Papel Sintético), tem a palavra `lona` ou contém `blueback` | OMEGA | Flexíveis › Papel Sintético (1.13.27); Flexíveis › Lona; Blueback |
 | 55 | é da categoria `Telas ›` ou `Telas Sintéticas ›`, ou começa por `Tela` ou `Lienzo` e um tamanho | TELAS | Telas › Tela 30x45; Telas › Tela Fine Art 40 x 60 cm; Telas Sintéticas › Tela Fotográfica 20 x 30 cm; Telas › Tela Tamanho não Standard; Lienzo 60x100 (1.14) |
 | 56 | contém `holy photo desk`, `pack 4 velas`, `vela com copo`, `standup clear`, `full standup` ou `quadro collage`, ou é `Sample Kits › Molduras` | OMEGA | (1.15, lista UV do utilizador) |
-| 57 | contém `bloco de madeira`, `tronco`, `photo stand`, `photo holder`, `desk frame`, `christmas classic frame`, `christmas elegance frame`, `standup passpartout` ou `passpartout c/ suporte` | OMEGA › LEMBRANÇAS (regra L2) | (1.15, lista das LEMBRANÇAS do utilizador) |
+| 57 | contém `bloco de madeira`, `tronco`, `photo stand`, `photo holder`, `desk frame`, `christmas classic frame`, `christmas elegance frame`, `standup passpartout`, `passpartout c/ suporte` ou `calendar holder` (1.15.1) | OMEGA › LEMBRANÇAS (regra L2) | (1.15, lista das LEMBRANÇAS do utilizador) |
 | — | nenhuma regra bate | **Por confirmar** | |
 
 ### Almofadas, mantas e bonecos: regras B1-B9 (regra 9; decididas pelo utilizador a 2026-11-12)
@@ -541,6 +544,8 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.15.1** (2026-12-29): Calendar Holder e Christmas Calendar Holder → OMEGA › LEMBRANÇAS (regras 57 e L2), a pedido do utilizador; antes
+  OFFSET › CALENDÁRIOS. A Recarga não muda. Não mexe na leitura das etiquetas.
 - **1.15** (2026-12-29): subprocesso **OMEGA › LEMBRANÇAS**, a pedido do utilizador (regras L1-L3 e as duas listas dele, ver
   "Subprocessos"): Impressão UV = OMEGA, papel fotográfico = LEMBRANÇAS, lido da etiqueta (`impressaoDaEtiqueta`) nas encomendas 6…; sem a
   impressão na folha, decide o nome. Produtos novos no OMEGA (antes "Por confirmar"): K-Mount (regra 48), Lona, Blueback e os outros
@@ -1016,7 +1021,7 @@ confirmado pelo utilizador; as almofadas foram corrigidas na 1.1.
 | Postais › Postal 10x15 em True White Matte | OFFSET |
 | Madeira › Calendário de Madeira 30x30 | OMEGA |
 | Madeira › Calendário de Madeira 30x45 | OMEGA |
-| Christmas Calendars › Christmas Calendar Holder - 10x15 | OFFSET |
+| Christmas Calendars › Christmas Calendar Holder - 10x15 | OMEGA |
 | Christmas Calendars › Christmas Calendar Holder - 10x15 - Recarga | OFFSET |
 | Christmas Calendars › Christmas Calendar - 15x20 | OFFSET |
 | Vouchers Marketing › Voucher Marketing | OFFSET |
