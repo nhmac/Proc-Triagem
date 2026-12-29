@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.13.27
+- **Versão atual:** web 1.14
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -211,6 +211,7 @@ Os dados de cada processo vêm da documentação do departamento (Notion).
 | `OFFSET` | OFFSET | Pré Impressão | `A:\PRE_IMPRESSAO\_#OFFSET_DIGITAL` |
 | `BOXS` | BOXS AMADOR | *por confirmar* | *por confirmar* |
 | `ESAG` | ESAG | *por confirmar* | *por confirmar* |
+| `TELAS` | TELAS (1.14) | *por confirmar* | *por confirmar* |
 | `DESCONHECIDO` | POR CONFIRMAR | — | Este produto não está identificado, confirmar manualmente |
 
 O processo BOXS AMADOR substituiu o URGENTES na 1.2 (a pedido do utilizador), com os mesmos dois
@@ -299,6 +300,7 @@ Ornamento e a Bola de Natal são ambos da categoria Natal.
 | 52 | da categoria `Standup ›` e contém `calendario standup 20x15` (regra estreita: outro tamanho fica Por confirmar) | ESAG | Standup › Calendário Standup 20x15 (1.13.8) |
 | 53 | é só um formato com a quantidade mínima, sem categoria (o nome inteiro é um tamanho e parênteses, um deles com `Ctd. Min. N` ou `Qtd. Min. N`): depende do prefixo da encomenda | 6… → OFFSET › CARTÕES; outro prefixo → Por confirmar | 6540773_1534640 - 20x10 (Horizontal) (Ctd. Min. 6); 6540923_1535046 - 15x15 (Ctd. Min. 4) (1.13.26) |
 | 54 | da categoria `Flexíveis ›` e contém `papel sintetico` (regra estreita: outro produto Flexíveis fica Por confirmar) | OMEGA | Flexíveis › Papel Sintético (1.13.27) |
+| 55 | é da categoria `Telas ›` ou `Telas Sintéticas ›`, ou começa por `Tela` ou `Lienzo` e um tamanho | TELAS | Telas › Tela 30x45; Telas › Tela Fine Art 40 x 60 cm; Telas Sintéticas › Tela Fotográfica 20 x 30 cm; Telas › Tela Tamanho não Standard; Lienzo 60x100 (1.14) |
 | — | nenhuma regra bate | **Por confirmar** | |
 
 ### Almofadas, mantas e bonecos: regras B1-B9 (regra 9; decididas pelo utilizador a 2026-11-12)
@@ -501,6 +503,9 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.14** (2026-12-29): **telas** → processo novo **TELAS** (regra 55), a pedido do utilizador; antes ficavam "Por confirmar". Um só
+  processo para todos os tipos (Sintética, Fineart HD/UHD, Fine Art, Fotográfica), tamanhos e espessuras, sem subprocessos nem avisos
+  (decisão do utilizador: "telas = telas"). Não depende do tipo de tela na etiqueta e não mexe na leitura das etiquetas. Conferida com 75 telas reais.
 - **1.13.27** (2026-12-29): "Flexíveis › Papel Sintético" → OMEGA (regra 54), a pedido do utilizador; antes ficava "Por confirmar". Vale para
   qualquer tamanho do Papel Sintético; outro produto da categoria Flexíveis continua "Por confirmar". Não depende da etiqueta.
 - **1.13.26** (2026-12-28): "Moldura Shilla › Moldura Shilla 15 x 10 cm" → OMEGA (regra 40, Shilla), pedida a 2026-12-07 com a Aconcágua e a
@@ -1049,3 +1054,13 @@ confirmado pelo utilizador; as almofadas foram corrigidas na 1.1.
 | (x2) - Flexíveis › Papel Sintético | OMEGA |
 | Flex#U00edveis #U203a Papel Sint#U00e9tico | OMEGA |
 | Flexíveis › Lona | DESCONHECIDO |
+| Telas › Tela 30x45 | TELAS |
+| (x2) - Telas › Tela 20x30 | TELAS |
+| Telas › Tela Fine Art 40 x 60 cm | TELAS |
+| Telas › Tela Tamanho não Standard | TELAS |
+| Telas Sintéticas › Tela Fotográfica 20 x 30 cm | TELAS |
+| Telas Sint#U00e9ticas #U203a Tela Fotogr#U00e1fica 15 x 20 cm | TELAS |
+| Tela 40x50 | TELAS |
+| Lienzo 60x100 | TELAS |
+| Lienzo Tamaño no Estándar | TELAS |
+| Telas de Proteção › Rolo | DESCONHECIDO |

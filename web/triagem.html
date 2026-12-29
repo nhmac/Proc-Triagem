@@ -32,6 +32,7 @@
     --p-esag: #b5d86a;   --p-esag-bg: #26301a;
     --p-unk: #f5867b;    --p-unk-bg: #3a1a17;
     --p-album: #f2a5d0;  --p-album-bg: #3a1c2e;
+    --p-telas: #7dd3fc;  --p-telas-bg: #12303d;
     --sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --display: "Inter Display", "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
     --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
@@ -150,6 +151,7 @@
   .p-BOXS { --c: var(--p-boxs); --cb: var(--p-boxs-bg); }
   .p-ESAG { --c: var(--p-esag); --cb: var(--p-esag-bg); }
   .p-DESCONHECIDO { --c: var(--p-unk); --cb: var(--p-unk-bg); }
+  .p-TELAS { --c: var(--p-telas); --cb: var(--p-telas-bg); }
   .p-ALBUM { --c: var(--p-album); --cb: var(--p-album-bg); }
 
   .pill {
@@ -280,7 +282,7 @@
 
     <div class="rodape">
       <button class="btn-principal" id="btn-analisar" type="button">Analisar</button>
-      <div class="versao">Versão web 1.13.27</div>
+      <div class="versao">Versão web 1.14</div>
     </div>
   </aside>
 
@@ -344,6 +346,7 @@ const Logica = (() => {
     OFFSET:       { nome: "OFFSET",         picagem: "Pré Impressão",      destino: "A:\\PRE_IMPRESSAO\\_#OFFSET_DIGITAL" },
     GIFTS:        { nome: "GIFTS",          picagem: "G1.3 Pré Impressão", destino: "A:\\PRE_IMPRESSAO\\_#GIFTS" },
     ESAG:         { nome: "ESAG",           picagem: VER_DOC,              destino: VER_DOC },
+    TELAS:        { nome: "TELAS",          picagem: VER_DOC,              destino: VER_DOC },
     DESCONHECIDO: { nome: "POR CONFIRMAR",  picagem: "—",                  destino: "Este produto não está identificado, confirmar manualmente" },
   };
   // Subprocessos: produtos que, dentro de um processo, são tratados à parte (1.2). Aparecem num bloco
@@ -355,7 +358,7 @@ const Logica = (() => {
 
   // Ordem dos cartões no ecrã. GIFTS no fim: é o maior volume e o operador trata-o como "o resto"
   // depois de tirar os outros processos. Por confirmar logo antes, para não se misturar com o resto.
-  const ORDEM = ["BOXS", "BMJCP", "OMEGA", "OFFSET", "ESAG", "DESCONHECIDO", "GIFTS"];
+  const ORDEM = ["BOXS", "BMJCP", "OMEGA", "OFFSET", "ESAG", "TELAS", "DESCONHECIDO", "GIFTS"];
 
   // Nomes exatos que são BMJCP mas que nenhuma regra B apanha (comparados já normalizados)
   const EXCECOES_BMJCP = ["Almofadas › Almofada 70x40"];
@@ -461,6 +464,11 @@ const Logica = (() => {
     // outro produto Flexíveis fica "Por confirmar".
     { quando: "é da categoria «Flexíveis ›» e contém «papel sintetico»", processo: "OMEGA", exemplos: "Flexíveis › Papel Sintético",
       teste: n => /^flexiveis ›/.test(n) && /papel sintetico/.test(n) },
+    // Telas (1.14, decisão do utilizador, 2026-12-29: "as telas são um processo próprio", "telas = telas"): todos os tipos,
+    // tamanhos e espessuras. "Lienzo" é o nome da tela nas encomendas Express de Espanha.
+    { quando: "é da categoria «Telas ›» ou «Telas Sintéticas ›», ou começa por «Tela» ou «Lienzo» e um tamanho", processo: "TELAS",
+      exemplos: "Telas › Tela 30x45; Telas › Tela Fine Art 40 x 60 cm; Telas Sintéticas › Tela Fotográfica 20 x 30 cm; Telas › Tela Tamanho não Standard; Lienzo 60x100",
+      teste: n => /^telas( sinteticas)? ›/.test(n) || /^(tela|lienzo) (fotografica |fine ?art )?(\d+\s*x\s*\d+|tamanho|tamano)/.test(n) },
   ];
 
   // Nomes vindos de um ZIP trazem os caracteres escapados: "#U203a" -> "›"
