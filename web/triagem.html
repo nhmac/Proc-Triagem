@@ -280,7 +280,7 @@
 
     <div class="rodape">
       <button class="btn-principal" id="btn-analisar" type="button">Analisar</button>
-      <div class="versao">Versão web 1.13.26</div>
+      <div class="versao">Versão web 1.13.27</div>
     </div>
   </aside>
 
@@ -457,6 +457,10 @@ const Logica = (() => {
       exemplos: "6540773_1534640 - 20x10 (Horizontal) (Ctd. Min. 6); 6540923_1535046 - 15x15 (Ctd. Min. 4) (Convites, Trifold e Postais Especiais)",
       teste: n => /^\d+\s*x\s*\d+(\s*\([^()]*\))+$/.test(n) && /[cq]td\.? min\.? \d+/.test(n),
       porPrefixo: { "6": { processo: "OFFSET", sub: "CARTOES" } } },
+    // Flexíveis (1.13.27, a pedido do utilizador, 2026-12-29). Regra estreita: só o Papel Sintético (qualquer tamanho);
+    // outro produto Flexíveis fica "Por confirmar".
+    { quando: "é da categoria «Flexíveis ›» e contém «papel sintetico»", processo: "OMEGA", exemplos: "Flexíveis › Papel Sintético",
+      teste: n => /^flexiveis ›/.test(n) && /papel sintetico/.test(n) },
   ];
 
   // Nomes vindos de um ZIP trazem os caracteres escapados: "#U203a" -> "›"

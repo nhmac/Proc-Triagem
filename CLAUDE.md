@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.13.26
+- **Versão atual:** web 1.13.27
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -298,6 +298,7 @@ Ornamento e a Bola de Natal são ambos da categoria Natal.
 | 51 | da categoria `Press Print ›` e contém `30x40` ou `15x20`, `frente e verso` e `tintoretto gesso` (regra estreita: outro Press Print fica Por confirmar) | ESAG | Press Print › 30x40-Imp. Frente e Verso - Tintoretto Gesso (1.13.6); Press Print › 15x20-Imp. Frente e Verso - Tintoretto Gesso (1.13.15) |
 | 52 | da categoria `Standup ›` e contém `calendario standup 20x15` (regra estreita: outro tamanho fica Por confirmar) | ESAG | Standup › Calendário Standup 20x15 (1.13.8) |
 | 53 | é só um formato com a quantidade mínima, sem categoria (o nome inteiro é um tamanho e parênteses, um deles com `Ctd. Min. N` ou `Qtd. Min. N`): depende do prefixo da encomenda | 6… → OFFSET › CARTÕES; outro prefixo → Por confirmar | 6540773_1534640 - 20x10 (Horizontal) (Ctd. Min. 6); 6540923_1535046 - 15x15 (Ctd. Min. 4) (1.13.26) |
+| 54 | da categoria `Flexíveis ›` e contém `papel sintetico` (regra estreita: outro produto Flexíveis fica Por confirmar) | OMEGA | Flexíveis › Papel Sintético (1.13.27) |
 | — | nenhuma regra bate | **Por confirmar** | |
 
 ### Almofadas, mantas e bonecos: regras B1-B9 (regra 9; decididas pelo utilizador a 2026-11-12)
@@ -500,6 +501,8 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.13.27** (2026-12-29): "Flexíveis › Papel Sintético" → OMEGA (regra 54), a pedido do utilizador; antes ficava "Por confirmar". Vale para
+  qualquer tamanho do Papel Sintético; outro produto da categoria Flexíveis continua "Por confirmar". Não depende da etiqueta.
 - **1.13.26** (2026-12-28): "Moldura Shilla › Moldura Shilla 15 x 10 cm" → OMEGA (regra 40, Shilla), pedida a 2026-12-07 com a Aconcágua e a
   Gauri e que tinha ficado de fora da 1.13.19. Convites, Trifold e Postais Especiais das encomendas **Express (6…)** em que a pasta só
   traz o formato (ex.: `6540773_1534640 - 20x10 (Horizontal) (Ctd. Min. 6)`) → OFFSET › CARTÕES (regra 53), decisão do utilizador
@@ -1042,3 +1045,7 @@ confirmado pelo utilizador; as almofadas foram corrigidas na 1.1.
 | 6540773_1534640 :: 20x10 (Horizontal) (Ctd. Min. 6) | OFFSET |
 | 6540923_1535046 :: 15x15 (Ctd. Min. 4) | OFFSET |
 | 15x15 (Ctd. Min. 4) | DESCONHECIDO |
+| Flexíveis › Papel Sintético | OMEGA |
+| (x2) - Flexíveis › Papel Sintético | OMEGA |
+| Flex#U00edveis #U203a Papel Sint#U00e9tico | OMEGA |
+| Flexíveis › Lona | DESCONHECIDO |
