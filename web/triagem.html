@@ -382,14 +382,15 @@ const Logica = (() => {
   // OMEGA › LEMBRANÇAS (1.15, a pedido do utilizador, 2026-12-29). Um produto que as REGRAS mandam para o OMEGA passa
   // por estas, por ordem; a primeira que bate diz se é das LEMBRANÇAS. Tiradas do lote "OMEGA + LEMBRANÇAS" (190 folhas
   // já separadas pelo utilizador; a pasta das lembranças chama-se "biscates"). Nenhuma bate: fica no OMEGA, sem subprocesso.
-  // Com "porImpressao" decide a impressão escrita na etiqueta (o mesmo produto aparece nas duas pastas): em papel
-  // fotográfico é LEMBRANÇAS, em Impressão UV não. Sem impressão lida, ou com outra: OMEGA, com aviso para verificar.
+  // A impressão escrita na folha decide primeiro (regra do utilizador, 2026-12-29: "impressão uv = omega, papel fotografico =
+  // lembranças"; "aplica-se noutros produtos como k-line, k-mount, dibond, pvc"). Lê-se nas encomendas Express (6…): as folhas
+  // Dreambooks e Fotoprix não a trazem. Os produtos da L3 dependem sempre dela: sem impressão lida ficam no OMEGA, com aviso.
   const PAPEL_FOTOGRAFICO = /velvet|pearl|metallic|brilho|lustre/i;
   const REGRAS_LEMBRANCAS = [
     // Todas as molduras (decisão do utilizador, 2026-12-29). O Sample Kits › Molduras (amostras) veio na pasta do OMEGA.
     { id: "L1", quando: "é uma moldura (todos os modelos e tamanhos, incluindo Mont Blanc e Molduras Acrílicas; não o Sample Kits)", exemplos: "Moldura Denali 10X15; Moldura Atlas 13x18; Moldura Fusion › 20x25; Mont Blanc › Moldura Mont Blanc 10X15; Molduras Acrílicas 20mm › 15x20; Natal › Moldura para Árvore de Natal", teste: n => /(^|› )molduras? |mont blanc/.test(n) && !/^sample kits/.test(n) },
     { id: "L2", quando: "contém «christmas elegance frame» ou é da categoria «Bloco de Madeira ›»", exemplos: "Christmas Frame Collection › Christmas Elegance Frame 15x20; Bloco de Madeira › 10x15", teste: n => /christmas elegance frame|^bloco de madeira ›/.test(n) },
-    { id: "L3", quando: "é da categoria «Dibond ›», «Acrílico ›» ou «Shapes ›»: depende da impressão na etiqueta", porImpressao: true, exemplos: "Dibond › 20x30; Acrílico › 40x50; Shapes › 30x30 - Círculo", teste: n => /^(dibond|acrilico|shapes) ›/.test(n) },
+    { id: "L3", quando: "é da categoria «Dibond ›», «Acrílico ›», «PVC ›», «K-Line ›», «K-Mount ›», «Madeira Natural ›», «Shapes ›» ou «Desk Shapes ›» (ou outro produto OMEGA de uma encomenda 6… com a impressão na etiqueta)", porImpressao: true, exemplos: "Dibond › 20x30; Acrílico › 40x50; PVC › 60x60; K-Line › Tamanho não Standard; Shapes › 30x30 - Círculo", teste: n => /^(dibond|acrilico|pvc|k-?line|k-?mount|madeira natural|(desk )?shapes) ›/.test(n) },
   ];
 
   // Por ordem: ganha a primeira que bate. processo null = decidir pelas regras BMJCP (B1-B9).
@@ -456,7 +457,7 @@ const Logica = (() => {
         { acabamento: "Gesso, Tintoretto Gesso", processo: "ESAG", teste: a => /gesso/i.test(a) },
       ] },
     { quando: "contém «voucher»", processo: "OFFSET", sub: "CARTOES", exemplos: "Vouchers Marketing › Voucher Marketing", teste: n => /voucher/.test(n) },
-    { quando: "contém «modern wall frame» ou «frame digital», ou é da categoria «Christmas Products ›» ou «K-Line ›»", processo: "OMEGA", exemplos: "Comunhões › Modern Wall Frame Comunhões 40x40; Christmas Decor › Christmas Desk Frame Digital 20x20; Christmas Decor › Christmas Frame Digital 30x40 - Double; Christmas Products › Casa, Presente; K-Line › Tamanho não Standard", teste: n => /modern wall frame|frame digital|^christmas products ›|^k-?line ›/.test(n) },
+    { quando: "contém «modern wall frame» ou «frame digital», ou é da categoria «Christmas Products ›», «K-Line ›» ou «K-Mount ›»", processo: "OMEGA", exemplos: "Comunhões › Modern Wall Frame Comunhões 40x40; Christmas Decor › Christmas Desk Frame Digital 20x20; Christmas Decor › Christmas Frame Digital 30x40 - Double; Christmas Products › Casa, Presente; K-Line › Tamanho não Standard; K-Mount", teste: n => /modern wall frame|frame digital|^christmas products ›|^k-?(line|mount) ›/.test(n) },
     { quando: "contém «paper folio armonia»", processo: "OFFSET", exemplos: "Comunhões › Paper Folio Armonia", teste: n => /paper folio armonia/.test(n) },
     { quando: "contém «estrela de natal» (não são os Ornamentos nem os Ímãs de Natal em estrela, que são OMEGA)", processo: "OFFSET", exemplos: "Christmas Gifts › Estrela de Natal", teste: n => /estrela de natal/.test(n) },
     // Press Print (1.13.6, a pedido do utilizador, 2026-11-26; o 15x20 na 1.13.15, 2026-12-05). Regra estreita: só o 30x40
@@ -524,16 +525,19 @@ const Logica = (() => {
     if (r.processo !== "OMEGA" || r.sub) return r;
     const n = normalizar(r.nome);
     const l = REGRAS_LEMBRANCAS.find(x => x.teste(n));
-    if (!l) return r;
-    const lembranca = { ...r, sub: "LEMBRANCAS" };
-    if (!l.porImpressao) return { ...lembranca, regra: `Regra ${l.id}: ${l.quando} → ${destinoDe("OMEGA", "LEMBRANCAS")}` };
+    const porNome = !!l && !l.porImpressao;
     const impressao = (etiqueta && etiqueta.impressao) || null;
-    if (impressao && /impressao uv/.test(normalizar(impressao))) return { ...r, regra: `Regra ${l.id}: ${r.categoria} em ${impressao} → ${destinoDe("OMEGA")}` };
-    if (impressao && PAPEL_FOTOGRAFICO.test(impressao)) return { ...lembranca, regra: `Regra ${l.id}: ${r.categoria} em ${impressao} → ${destinoDe("OMEGA", "LEMBRANCAS")}` };
-    const lista = "Impressão UV → OMEGA; papel fotográfico → OMEGA › LEMBRANÇAS";
-    return { ...r, verificar: true, regra: impressao
-      ? `Regra ${l.id}: impressão «${impressao}» sem regra (${lista}). Confirmar manualmente.`
-      : `Regra ${l.id}: depende da impressão na etiqueta (${lista}).` };
+    const lembrancas = destinoDe("OMEGA", "LEMBRANCAS");
+    const lista = `Impressão UV → OMEGA; papel fotográfico → ${lembrancas}`;
+    if (impressao && /impressao uv/.test(normalizar(impressao))) {
+      // Uma moldura (L1, L2) em UV contraria a regra do nome: segue a impressão, mas avisa
+      return porNome ? { ...r, verificar: true, regra: `Regra ${l.id}: ${l.quando} → ${lembrancas}, mas a etiqueta diz «${impressao}». Confirmar manualmente.` }
+        : { ...r, regra: `Regra L3: ${impressao} → OMEGA` };
+    }
+    if (impressao && PAPEL_FOTOGRAFICO.test(impressao)) return { ...r, sub: "LEMBRANCAS", regra: `Regra L3: papel fotográfico (${impressao}) → ${lembrancas}` };
+    if (porNome) return { ...r, sub: "LEMBRANCAS", regra: `Regra ${l.id}: ${l.quando} → ${lembrancas}` };
+    if (impressao) return { ...r, verificar: true, regra: `Regra L3: impressão «${impressao}» sem regra (${lista}). Confirmar manualmente.` };
+    return l ? { ...r, verificar: true, regra: `Regra L3: depende da impressão na etiqueta (${lista}).` } : r;
   }
   function classificarProcesso(nomePasta, etiqueta, pastaEnc) {
     const { material = null, acabamento = null, papel = null } = typeof etiqueta === "string" ? { material: etiqueta } : (etiqueta || {});
@@ -687,18 +691,19 @@ const Logica = (() => {
   // Produtos cujo processo depende de um campo da etiqueta: "material" (1.6, regra com "porMaterial",
   // ex. ornamentos), "acabamento" (1.10, regra com "porAcabamento", ex. calendários) ou "papel" (1.12, regra com
   // "campo: 'papel'"; hoje nenhuma); ou "impressao" (1.15, OMEGA › LEMBRANÇAS, regra L3). Os outros: null.
-  function campoDaEtiqueta(nomePasta) {
+  // Nas encomendas Express (6…) lê-se em todos os produtos OMEGA; sem a pasta da encomenda, só nos da L3.
+  function campoDaEtiqueta(nomePasta, pastaEnc = null) {
     const n = normalizar(lerNomeProduto(nomePasta).nome);
     const r = REGRAS.find(x => x.teste(n));
     if (r && r.porAcabamento && r.porAcabamento.length) return r.campo || "acabamento";
     if (r && r.porMaterial && r.porMaterial.length) return "material";
     if (r && r.processo === "OMEGA") {
       const l = REGRAS_LEMBRANCAS.find(x => x.teste(n));
-      if (l && l.porImpressao) return "impressao";
+      if ((l && l.porImpressao) || /^6/.test(descodificar(pastaEnc).trim())) return "impressao";
     }
     return null;
   }
-  const precisaMaterial = nomePasta => campoDaEtiqueta(nomePasta) !== null;
+  const precisaMaterial = (nomePasta, pastaEnc = null) => campoDaEtiqueta(nomePasta, pastaEnc) !== null;
   // "Tipo de Material" na etiqueta. O pdf.js devolve primeiro os rótulos e depois os valores, pela mesma ordem:
   //   "Tipo de Material:" / "Correção de cor:" / "Bétula" / "Não"  -> "Bétula"
   // (se o valor vier na mesma linha, "Tipo de Material: Bétula", também serve). Sem a linha: null.
@@ -1009,7 +1014,7 @@ function criarProgresso(el, tituloBase = document.title) {
       return { produtos: Logica.produtosDaEncomenda(enc, subpastas, e.produtos, ficheiros, e.semCategoria), etiqueta: e.etiqueta, etiquetaLida: e.lida };
     }
     const produtos = Logica.produtosDaEncomenda(enc, subpastas);
-    if (!produtos.some(p => Logica.precisaMaterial(p.produto))) return { produtos, etiqueta: null, etiquetaLida: true };
+    if (!produtos.some(p => Logica.precisaMaterial(p.produto, enc))) return { produtos, etiqueta: null, etiquetaLida: true };
     const e = await lerEtiquetas(ficheiros);
     return { produtos, etiqueta: e.etiqueta, etiquetaLida: e.lida };
   }
@@ -1315,7 +1320,7 @@ function criarProgresso(el, tituloBase = document.title) {
     for (const enc of presentes) {
       if (!enc.produtos.length) { semProduto.push(enc); continue; }
       for (const produto of enc.produtos) {
-        const campo = Logica.campoDaEtiqueta(produto); // "material", "acabamento", "papel", "impressao" ou null
+        const campo = Logica.campoDaEtiqueta(produto, enc.enc); // "material", "acabamento", "papel", "impressao" ou null
         linhas.push({ ...enc, pasta: produto, origem: enc.origem.get(produto) || "pasta", campo,
           valorCampo: campo && enc.etiqueta ? enc.etiqueta[campo] : null,
           ...Logica.classificar(produto, campo ? enc.etiqueta : null, enc.enc) });
@@ -1616,7 +1621,7 @@ function criarProgresso(el, tituloBase = document.title) {
       REGRAS_BMJCP.map(r => [r.id, r.quando, pill(r.processo), r.exemplos])),
     el("p", {}, "Exceções BMJCP (nome exato): ", ...EXCECOES_BMJCP.flatMap((x, i) => [i ? ", " : "", el("code", { textContent: x })]), "."),
     el("h3", { textContent: "OMEGA › LEMBRANÇAS" }),
-    el("p", { textContent: "Um produto que as regras de cima mandam para o OMEGA é das LEMBRANÇAS se bater numa destas, por esta ordem. Os outros ficam em «Outros produtos OMEGA»." }),
+    el("p", { textContent: "Um produto que as regras de cima mandam para o OMEGA é das LEMBRANÇAS se bater numa destas, por esta ordem. A impressão escrita na folha decide primeiro. Os outros ficam em «Outros produtos OMEGA»." }),
     tabelaSimples(["#", "Bate quando o nome…", "Processo", "Exemplos"], REGRAS_LEMBRANCAS.map(r => [r.id, r.quando,
       r.porImpressao ? el("span", {}, "papel fotográfico (Velvet, Pearl, Brilho, Lustre): ", pill("OMEGA"), " › LEMBRANÇAS · Impressão UV: ", pill("OMEGA"))
         : el("span", {}, pill("OMEGA"), " › LEMBRANÇAS"), r.exemplos])),
