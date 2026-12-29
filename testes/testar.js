@@ -195,7 +195,7 @@ console.log("ok  material da etiqueta (ornamento em Bétula → OFFSET)");
 
 // ---------------------------------------------------------------- calendários e acabamento da etiqueta (1.10)
 // Poster, Parede, Mesa e Bolso: True White ou Sirio Ice White -> OFFSET › CALENDÁRIOS; Gesso -> ESAG.
-// Calendário de Madeira -> OMEGA; Christmas Calendar Holder (e a Recarga) -> OFFSET › CALENDÁRIOS.
+// Calendário de Madeira -> OMEGA; Christmas Calendar Holder -> OMEGA › LEMBRANÇAS (1.15.1); a Recarga -> OFFSET › CALENDÁRIOS.
 const etqAc = ac => ["Item Produtos Acabamentos Qtd", "2933416 Produto - Poster - Calendário Poster 30x42",
   "Acabamento:", "Correção de cor:", ac, "Não", "1", "Ficheiros de: 6534871_1519619 - Póster Calendario 30x42"].join("\n");
 for (const ac of ["True White", "Sirio Ice White", "Tintoretto Gesso", "Gesso"])
@@ -220,7 +220,9 @@ const casosCal = [
   ["Poster › Calendário Poster 30x42", undefined, "DESCONHECIDO"],      // sem etiqueta
   ["Madeira › Calendário de Madeira 30x30", undefined, "OMEGA"],
   ["Madeira › Calendário de Madeira 30x45", "True White", "OMEGA"],     // o acabamento não muda a madeira
-  ["Christmas Calendars › Christmas Calendar Holder - 10x15", undefined, "OFFSET/CALENDARIOS"],
+  ["Christmas Calendars › Christmas Calendar Holder - 10x15", undefined, "OMEGA/LEMBRANCAS"],
+  ["Christmas Calendars › Christmas Calendar Holder - 10x15 (Nogal)", undefined, "OMEGA/LEMBRANCAS"],
+  ["Calendar Holder", undefined, "OMEGA/LEMBRANCAS"],
   ["Christmas Calendars › Christmas Calendar Holder - 10x15 - Recarga", undefined, "OFFSET/CALENDARIOS"],
   ["Christmas Calendars › Christmas Calendar - 15x20", undefined, "OFFSET/CALENDARIOS"],
   ["Christmas Calendars › Christmas Calendar - 15x20", "Tintoretto Gesso", "OFFSET/CALENDARIOS"], // não depende do acabamento
