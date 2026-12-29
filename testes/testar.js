@@ -265,6 +265,7 @@ for (const [nome, impressao, esperado] of [
   ["Shapes › 30x30 - Círculo", "Pearl Metallic", L], ["Shapes › 30x30 - Círculo", "Impressão UV", "OMEGA"],
   ...["PVC › 60x60", "K-Line › Tamanho não Standard", "K-Mount › 30x45", "Madeira Natural › 50x75", "Desk Shapes › Estrela"].flatMap(n =>
     [[n, "Impressão UV", "OMEGA"], [n, "Fujifilm DP II Lustre", L], [n, undefined, "OMEGA verificar"]]),
+  ["K-Line › 10x15", "Fujifilm DP II Seda", L], ["Christmas Decor › Christmas Desk Frame Digital 20x20", "Papel Lustre", L],
   ["Wood Edge Panel › 40x60", "Pearl Metallic", L], ["Wood Edge Panel › 40x60", undefined, "OMEGA"],
   // Listas do utilizador (2026-12-29): UV sem a folha o dizer -> OMEGA; LEMBRANÇAS. Com os pares de nomes parecidos.
   ...["Círculo › Círculo 30x30", "Design Clear", "Holy Photo Desk", "Pack ímans", "Lona", "Flexíveis › Lona", "Blueback", "Modern Wall Frame", "Moldura Acrílico 5mm",
@@ -294,6 +295,7 @@ if (Logica.impressaoDaEtiqueta(etqMat("Pvc")) !== null) falhar("impressaoDaEtiqu
 if (Logica.campoDaEtiqueta("Dibond › 20x30") !== "impressao" || Logica.campoDaEtiqueta("Moldura Atlas › Moldura Atlas 13x18") !== null
   || Logica.campoDaEtiqueta("Quadro PVC › Quadro Pvc 20x30") !== null || Logica.campoDaEtiqueta("Telas › Tela 30x45", "6550000_1500000") !== null
   || Logica.campoDaEtiqueta("Wood Edge Panel › 40x60", "6550000_1500000") !== "impressao" || Logica.campoDaEtiqueta("Quadro PVC › Quadro Pvc 20x30", "3500000_2100000") !== null
+  || Logica.campoDaEtiqueta("Molduras Acrílicas 20mm › 15x20", "6550000_1500000") !== null || Logica.campoDaEtiqueta("K-Line › 40x60", "6550000_1500000") !== "impressao"
   || Logica.campoDaEtiqueta(orn, "6550000_1500000") !== "material") falhar("campoDaEtiqueta (impressão)");
 console.log("ok  OMEGA › LEMBRANÇAS (molduras; os outros pela impressão da etiqueta)");
 

@@ -385,7 +385,7 @@ const Logica = (() => {
   // A impressão escrita na folha decide primeiro (regra do utilizador, 2026-12-29: "impressão uv = omega, papel fotografico =
   // lembranças"; "aplica-se noutros produtos como k-line, k-mount, dibond, pvc"). Lê-se nas encomendas Express (6…): as folhas
   // Dreambooks e Fotoprix não a trazem. Os produtos da L3 dependem sempre dela: sem impressão lida ficam no OMEGA, com aviso.
-  const PAPEL_FOTOGRAFICO = /velvet|pearl|metallic|brilho|lustre/i;
+  const PAPEL_FOTOGRAFICO = /velvet|pearl|metallic|brilho|lustre|seda|fujifilm/i;
   // Molduras que são UV mesmo sem a folha o dizer (lista do utilizador, 2026-12-29): ficam no OMEGA. A Moldura Acrílico 20mm e a
   // Moldura PVC Acrílico são LEMBRANÇAS.
   const MOLDURA_UV = n => /molduras? (em )?(design|dibond|madeira pvc)/.test(n) || (/acrilic[oa]/.test(n) && /(^|[^\d])5\s*mm/.test(n));
@@ -700,7 +700,7 @@ const Logica = (() => {
   // Produtos cujo processo depende de um campo da etiqueta: "material" (1.6, regra com "porMaterial",
   // ex. ornamentos), "acabamento" (1.10, regra com "porAcabamento", ex. calendários) ou "papel" (1.12, regra com
   // "campo: 'papel'"; hoje nenhuma); ou "impressao" (1.15, OMEGA › LEMBRANÇAS, regra L3). Os outros: null.
-  // Nas encomendas Express (6…) lê-se em todos os produtos OMEGA; sem a pasta da encomenda, só nos da L3.
+  // Nas encomendas Express (6…) lê-se nos produtos OMEGA que a L1 e a L2 não decidem pelo nome; sem a pasta da encomenda, só nos da L3.
   function campoDaEtiqueta(nomePasta, pastaEnc = null) {
     const n = normalizar(lerNomeProduto(nomePasta).nome);
     const r = REGRAS.find(x => x.teste(n));
@@ -708,7 +708,8 @@ const Logica = (() => {
     if (r && r.porMaterial && r.porMaterial.length) return "material";
     if (r && r.processo === "OMEGA") {
       const l = REGRAS_LEMBRANCAS.find(x => x.teste(n));
-      if ((l && l.porImpressao) || /^6/.test(descodificar(pastaEnc).trim())) return "impressao";
+      if (l && !l.porImpressao) return null; // LEMBRANÇAS pelo nome (L1, L2): não é preciso abrir a etiqueta
+      if (l || /^6/.test(descodificar(pastaEnc).trim())) return "impressao";
     }
     return null;
   }
@@ -1368,7 +1369,7 @@ function criarProgresso(el, tituloBase = document.title) {
       const n = verificar.length;
       avisos.push(el("div", { className: "aviso info" },
         el("b", { textContent: `${n} encomenda${s(n)} OMEGA sem a impressão confirmada. ` }),
-        "Ver na folha: em papel fotográfico (Velvet, Pearl, Brilho, Lustre) é das LEMBRANÇAS; em Impressão UV fica no OMEGA:",
+        "Ver na folha: em papel fotográfico (Velvet, Pearl, Brilho, Lustre, Seda) é das LEMBRANÇAS; em Impressão UV fica no OMEGA:",
         el("ul", {}, ...verificar.map(l => el("li", { textContent: `${l.enc}: ${l.nome}` })))));
     }
     if (multi.length) {
@@ -1632,7 +1633,7 @@ function criarProgresso(el, tituloBase = document.title) {
     el("h3", { textContent: "OMEGA › LEMBRANÇAS" }),
     el("p", { textContent: "Um produto que as regras de cima mandam para o OMEGA é das LEMBRANÇAS se bater numa destas, por esta ordem. A impressão escrita na folha decide primeiro. Os outros ficam em «Outros produtos OMEGA»." }),
     tabelaSimples(["#", "Bate quando o nome…", "Processo", "Exemplos"], REGRAS_LEMBRANCAS.map(r => [r.id, r.quando,
-      r.porImpressao ? el("span", {}, "papel fotográfico (Velvet, Pearl, Brilho, Lustre): ", pill("OMEGA"), " › LEMBRANÇAS · Impressão UV: ", pill("OMEGA"))
+      r.porImpressao ? el("span", {}, "papel fotográfico (Velvet, Pearl, Brilho, Lustre, Seda): ", pill("OMEGA"), " › LEMBRANÇAS · Impressão UV: ", pill("OMEGA"))
         : el("span", {}, pill("OMEGA"), " › LEMBRANÇAS"), r.exemplos])),
     el("h3", { textContent: "Álbuns (separador Álbuns)" }),
     el("p", { textContent: "Pastas de produto «Premium › …», «Probook › …» e «Fotolibro Plus › …» (este só no Big Landscape 40x30 400gr, no Big Square 30x30 400gr e no Mid Square 25x25 400gr): a pasta da categoria é o nome do produto sem o «FPX», em maiúsculas. Uma categoria fora desta lista fica por confirmar. O SIGNATURE_INSCRIPTION já vem separado. «Magazine › Magazine 20x30» também aparece aqui e vai para o OFFSET; outro Magazine fica por confirmar." }),

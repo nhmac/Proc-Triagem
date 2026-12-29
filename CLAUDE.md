@@ -241,7 +241,7 @@ depois pelas `REGRAS_LEMBRANCAS`, por ordem; se nenhuma bater fica no OMEGA, em 
 |---|---|---|
 | L1 | é uma moldura: todos os modelos e tamanhos, Mont Blanc incluído ("Sim, todas as molduras", decisão do utilizador), **menos as UV da lista dele**: Moldura Acrílico 5mm, Moldura Dibond, Moldura Design (Acrílico, PVC, Dibond) e Moldura Madeira PVC. Não apanha o `Sample Kits › Molduras` | LEMBRANÇAS |
 | L2 | contém `bloco de madeira`, `folio madeira`, `tronco`, `photo trail`, `photo stand`, `photo holder`, `desk frame`, `christmas classic frame`, `christmas elegance frame`, `standup passpartout`, `passpartout c/ suporte` ou `suporte 15x20` | LEMBRANÇAS |
-| L3 | é da categoria `Dibond ›`, `Acrílico ›`, `PVC ›`, `K-Line ›`, `K-Mount ›`, `Madeira Natural ›`, `Shapes ›` ou `Desk Shapes ›`, ou é outro produto OMEGA de uma encomenda 6…: decide a impressão na etiqueta ("Conteúdo/Impressão:" ou "Tipo de Impressão:") | papel fotográfico (Velvet, Pearl Metallic, Brilho, Lustre) → LEMBRANÇAS; Impressão UV → OMEGA; outra impressão, ou uma destas categorias sem impressão lida → OMEGA com aviso para verificar |
+| L3 | é da categoria `Dibond ›`, `Acrílico ›`, `PVC ›`, `K-Line ›`, `K-Mount ›`, `Madeira Natural ›`, `Shapes ›` ou `Desk Shapes ›`, ou é outro produto OMEGA de uma encomenda 6…: decide a impressão na etiqueta ("Conteúdo/Impressão:" ou "Tipo de Impressão:") | papel fotográfico (Velvet, Pearl Metallic, Brilho, Lustre, Seda) → LEMBRANÇAS; Impressão UV → OMEGA; outra impressão, ou uma destas categorias sem impressão lida → OMEGA com aviso para verificar |
 
 - Regra do utilizador (2026-12-29): "impressão uv = omega, papel fotografico = lembranças"; "aplica-se noutros produtos como
   k-line, k-mount, dibond, pvc". O mesmo produto (ex.: Dibond 50x75) apareceu nas duas pastas do lote.
@@ -258,11 +258,16 @@ depois pelas `REGRAS_LEMBRANCAS`, por ordem; se nenhuma bater fica no OMEGA, em 
 - **Por decidir pelo utilizador:** os Ímans da lista UV (os ímanes que não são Pack continuam OFFSET ou GIFTS, regras 21 e 23) e o Calendar
   Holder da lista das LEMBRANÇAS (o Christmas Calendar Holder continua OFFSET › CALENDÁRIOS, regra 45).
 - A impressão escrita na folha decide primeiro, também contra a lista (no lote havia uma Shapes em Pearl Metallic: LEMBRANÇAS).
-- A impressão só vem nas folhas Express (6…): nas Dreambooks e Fotoprix não se abre a etiqueta por isto.
-- Uma moldura (L1, L2) em Impressão UV contraria as duas regras: fica no OMEGA, com aviso. Não havia nenhuma no lote.
+- A impressão só vem nas folhas Express (6…): nas Dreambooks e Fotoprix não se abre a etiqueta por isto. Nas Express também não se
+  abre quando a L1 ou a L2 já decidem pelo nome (menos leituras na rede).
+- Se a etiqueta for lida na mesma (encomenda sem pasta de produto) e uma moldura (L1, L2) disser Impressão UV, fica no OMEGA com
+  aviso. Não havia nenhuma nos dois lotes.
 - `K-Mount ›` → OMEGA (regra 48) é novo; ainda não se viu uma pasta real, o nome da categoria segue o do K-Line.
 - Uma moldura nova sem regra continua "Por confirmar": a L1 só vê o que já é OMEGA.
 - Conferido com o lote "OMEGA + LEMBRANÇAS" (190 folhas separadas pelo utilizador): 54 LEMBRANÇAS + 136 OMEGA, todas certas.
+- Segundo lote, "MAIS LEMBRANCAS" (151 folhas, 2026-12-29, só LEMBRANÇAS): 149 certas, incluindo a Moldura para Árvore de Natal (14) e
+  o Christmas Desk Frame Digital. As outras duas, um Quadro PVC 60x90 e um Quadro Adesivo 20x20, contrariam a lista UV e o primeiro
+  lote (18 e 9 no OMEGA): ficam no OMEGA; perguntado ao utilizador.
 
 Para acrescentar um: uma entrada em `SUBPROCESSOS` e `sub: "<CHAVE>"` na(s) regra(s). Só com indicação
 do utilizador ("para já só tenho este", 2026-11-12).
