@@ -279,8 +279,10 @@ for (const [nome, impressao, esperado] of [
   ...["Tronco", "Standup Passpartout", "Standup Passepartout", "Christmas Classic Frame", "Photo Trail", "Photo Stand", "Photo Holder", "Desk Frame", "Bloco de Madeira",
     "Passpartout C/ Suporte", "Fólio Madeira", "Fólio de Madeira › 10x15", "Suporte 15x20"].map(n => [n, undefined, L]),
   ["Moldura Acrílico 25mm", undefined, L], ["Shapes › 30x30 - Círculo", null, "OMEGA"],
-  // Moldura em UV: as duas regras contrariam-se; segue a impressão, com aviso
-  ["Molduras Acrílicas 20mm › 15x20", "Brilho", L], ["Molduras Acrílicas 20mm › 15x20", "Impressão UV", "OMEGA verificar"],
+  // Moldura em UV: decide a impressão da folha, sem aviso (1.15.3; a Moldura Fusion 10x15 em UV ia para as LEMBRANÇAS)
+  ["Moldura Fusion › 10x15", "Impressão UV", "OMEGA"], ["Moldura Fusion › Moldura Fusion 10x15", "Impressão UV", "OMEGA"], ["Moldura Fusion › 10x15", "Pearl Metallic", L],
+  ["Bloco de Madeira › 10x15", "Impressão UV", "OMEGA"], ["Moldura Fusion › 10x15", "Outra coisa", L + " verificar"],
+  ["Molduras Acrílicas 20mm › 15x20", "Brilho", L], ["Molduras Acrílicas 20mm › 15x20", "Impressão UV", "OMEGA"],
   // Sem impressão lida, ou com outra: continua OMEGA, mas com aviso (nunca adivinhar)
   ["Dibond › 20x30", undefined, "OMEGA verificar"], ["Shapes › 30x30 - Círculo", "Outra coisa", "OMEGA verificar"],
   // A impressão não muda os produtos dos outros processos, e uma moldura de outro processo ou sem regra não muda
@@ -292,12 +294,14 @@ const etqDibond = imp => ["Item   Produtos   Acabamentos   Qtd ", "3000000   Pro
   "Opção de Fixação: ", "Correção de cor: ", "Fusion Preto", imp, "Suporte Metálico", "Não", "1 "].join("\n");
 for (const imp of ["Fujifilm DP II Velvet", "Impressão UV"])
   if (Logica.impressaoDaEtiqueta(etqDibond(imp)) !== imp) falhar(`impressaoDaEtiqueta deu ${Logica.impressaoDaEtiqueta(etqDibond(imp))}`);
+if (Logica.impressaoDaEtiqueta("Formato - Moldura Fusion - 10x15\nTipo de Impressão:\nTipo de Moldura:\nCorreção de cor:\nImpressão UV\nFusion Carvalho\nSim") !== "Impressão UV") falhar("impressaoDaEtiqueta (Moldura Fusion)");
 if (Logica.impressaoDaEtiqueta("Tipo de Material:\nTipo de Impressão:\nAcrílico\nPearl Metallic") !== "Pearl Metallic") falhar("impressaoDaEtiqueta (Shapes)");
 if (Logica.impressaoDaEtiqueta(etqMat("Pvc")) !== null) falhar("impressaoDaEtiqueta inventou uma impressão");
 if (Logica.campoDaEtiqueta("Dibond › 20x30") !== "impressao" || Logica.campoDaEtiqueta("Moldura Atlas › Moldura Atlas 13x18") !== null
   || Logica.campoDaEtiqueta("Quadro PVC › Quadro Pvc 20x30") !== null || Logica.campoDaEtiqueta("Telas › Tela 30x45", "6550000_1500000") !== null
   || Logica.campoDaEtiqueta("Wood Edge Panel › 40x60", "6550000_1500000") !== "impressao" || Logica.campoDaEtiqueta("Quadro PVC › Quadro Pvc 20x30", "3500000_2100000") !== null
-  || Logica.campoDaEtiqueta("Molduras Acrílicas 20mm › 15x20", "6550000_1500000") !== null || Logica.campoDaEtiqueta("K-Line › 40x60", "6550000_1500000") !== "impressao"
+  || Logica.campoDaEtiqueta("Molduras Acrílicas 20mm › 15x20", "6550000_1500000") !== "impressao" || Logica.campoDaEtiqueta("Moldura Fusion › 10x15", "6550000_1500000") !== "impressao"
+  || Logica.campoDaEtiqueta("Moldura Fusion › 10x15", "3500000_2100000") !== null || Logica.campoDaEtiqueta("K-Line › 40x60", "6550000_1500000") !== "impressao"
   || Logica.campoDaEtiqueta(orn, "6550000_1500000") !== "material") falhar("campoDaEtiqueta (impressão)");
 console.log("ok  OMEGA › LEMBRANÇAS (molduras; os outros pela impressão da etiqueta)");
 
