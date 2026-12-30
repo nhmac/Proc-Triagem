@@ -18,7 +18,7 @@ Personalizados**, a partir do **nome da pasta de produto** que está dentro da p
 
 - **App:** https://nhmac.github.io/Proc-Triagem/ (Chrome ou Edge; pode ser instalada como app)
 - **Repositório:** https://github.com/nhmac/Proc-Triagem (código-fonte no `main`; o site é gerado e publicado pelo GitHub Actions)
-- **Versão atual:** web 1.15.2
+- **Versão atual:** web 1.15.3
 
 **A app é só de leitura** (decisão do utilizador, 2026-11-12): em circunstância alguma altera, move,
 renomeia ou apaga ficheiros ou pastas. O `showDirectoryPicker` pede só `mode: "read"`, e o
@@ -261,10 +261,12 @@ depois pelas `REGRAS_LEMBRANCAS`, por ordem; se nenhuma bater fica no OMEGA, em 
 - **"Aguarda por: Imp. UV" não é o tipo de impressão:** quer dizer que a encomenda tem outro produto associado (utilizador, 2026-12-29).
   Não usar essa linha para decidir. O Christmas Elegance Frame, que a traz, é mesmo LEMBRANÇAS.
 - A impressão escrita na folha decide primeiro, também contra a lista (no lote havia uma Shapes em Pearl Metallic: LEMBRANÇAS).
-- A impressão só vem nas folhas Express (6…): nas Dreambooks e Fotoprix não se abre a etiqueta por isto. Nas Express também não se
-  abre quando a L1 ou a L2 já decidem pelo nome (menos leituras na rede).
-- Se a etiqueta for lida na mesma (encomenda sem pasta de produto) e uma moldura (L1, L2) disser Impressão UV, fica no OMEGA com
-  aviso. Não havia nenhuma nos dois lotes.
+- A impressão só vem nas folhas Express (6…): nas Dreambooks e Fotoprix não se abre a etiqueta por isto. Nas Express abre-se em **todos**
+  os produtos OMEGA, também nos que a L1 e a L2 decidem pelo nome (1.15.3). Da 1.15 à 1.15.2 estes não se abriam, para ler menos na
+  rede, e uma Moldura Fusion 10x15 em Impressão UV foi parar às LEMBRANÇAS: não voltar a saltar essa leitura.
+- L1 e L2 só decidem quando a folha não diz a impressão (ex.: Photo Stand, Elegance Frame). Impressão UV → OMEGA, sem aviso. Se a etiqueta
+  de uma Express não se conseguir ler, ou trouxer uma impressão desconhecida, fica nas LEMBRANÇAS pelo nome, com aviso para verificar.
+- O "Tipo: O - Lembranças UV" do cabeçalho não serve para decidir: vem em folhas das duas pastas do utilizador.
 - `K-Mount ›` → OMEGA (regra 48) é novo; ainda não se viu uma pasta real, o nome da categoria segue o do K-Line.
 - Uma moldura nova sem regra continua "Por confirmar": a L1 só vê o que já é OMEGA.
 - Conferido com o lote "OMEGA + LEMBRANÇAS" (190 folhas separadas pelo utilizador): 54 LEMBRANÇAS + 136 OMEGA, todas certas.
@@ -544,6 +546,9 @@ Teste à mão no browser: criar uma pasta de canal falsa com algumas pastas `<n�
 - **1.2** (2026-11-12): subprocessos dentro de um processo (o primeiro: OFFSET › CARTÕES, com os Cartões de
   Visita); o processo URGENTES passa a chamar-se BOXS AMADOR (chave `BOXS`), com os mesmos dois produtos
   (Landscape 31x23 e Classic 23x31).
+- **1.15.3** (2026-12-30): a **Moldura Fusion** em Impressão UV ia para as LEMBRANÇAS (erro visto pelo utilizador): nas Express, a etiqueta passa
+  a ler-se também nos produtos que a L1 e a L2 decidem pelo nome, e a impressão decide primeiro (UV → OMEGA, sem aviso). Aviso novo quando
+  essa etiqueta não se consegue ler. Nas 341 folhas dos dois lotes nada muda de sítio; abrem-se 127 etiquetas em vez de 77, uma a uma como antes.
 - **1.15.2** (2026-12-29): a Recarga do Christmas Calendar Holder → OMEGA › LEMBRANÇAS (regras 57 e L2), a pedido do utilizador; antes OFFSET ›
   CALENDÁRIOS. A regra 45 fica só com o Christmas Calendar - 15x20. Não mexe na leitura das etiquetas.
 - **1.15.1** (2026-12-29): Calendar Holder e Christmas Calendar Holder → OMEGA › LEMBRANÇAS (regras 57 e L2), a pedido do utilizador; antes
